@@ -308,3 +308,127 @@ models:
         description: Count of goals scored against the team
       - name: loaded_at
         description: Timestamp of when the row was loaded in the table
+  - name: fct_player_games
+    description:
+      Fact table for skater games. One row per game_id and player_id, based on stg_boxscore_players
+      (goalies excluded, see fct_goalie_games), so every pbp-usable game is covered. Scoring, shots,
+      ixf, toi_all_seconds and point streaks are filled for every game. Strength TOI and on-ice
+      counts come from shifts and are null when has_shifts is false (NHL source gaps, e.g.
+      2026-27 Oct 22-28 and Nov 19). Counts and seconds only; rates and percentages are computed
+      at report time.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [game_id, player_id]
+    config:
+      persist_docs:
+        relation: true
+        columns: true
+    columns:
+      - name: season
+        description: Season of the game (e.g. 20262027), from fct_team_games.
+        data_tests:
+          - not_null
+      - name: game_date
+        description: Date of the game, from fct_team_games.
+        data_tests:
+          - not_null
+      - name: game_type
+        description: NHL game type (2 = regular season), from fct_team_games.
+        data_tests:
+          - not_null
+      - name: opponent
+        description: Opponent team abbreviation, from fct_team_games.
+        data_tests:
+          - not_null
+      - name: game_id
+        description: Unique NHL API identifier for the game.
+        data_tests:
+          - not_null
+      - name: player_id
+        description: NHL API identifier for the skater.
+        data_tests:
+          - not_null
+      - name: team_abbrev
+        description: Team abbreviation the skater played for in this game.
+        data_tests:
+          - not_null
+      - name: position
+        description: Skater position from the boxscore (C, L, R, D).
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["C", "L", "R", "D"]
+      - name: goals
+        description: Goals scored, from the boxscore.
+        data_tests:
+          - not_null
+      - name: assists
+        description: Assists, from the boxscore.
+        data_tests:
+          - not_null
+      - name: points
+        description: Goals plus assists.
+        data_tests:
+          - not_null
+      - name: shots
+        description: Shots on goal, from the boxscore (shots_on_goal).
+        data_tests:
+          - not_null
+      - name: toi_all_seconds
+        description: Total time on ice in seconds, from the boxscore. Filled for every game, including games without shifts.
+        data_tests:
+          - not_null
+      - name: has_shifts
+        description: True when the game has shift data in stg_shifts. When false, strength TOI and all on-ice columns are null.
+        data_tests:
+          - not_null
+      - name: ixf
+        description: Individual unblocked shot attempts (shot-on-goal, missed-shot, goal) by the skater, all situations, shootout excluded. From fct_events shootingPlayerId or scoringPlayerId.
+        data_tests:
+          - not_null
+      - name: toi_5v5_seconds
+        description: Time on ice at 5v5 in seconds, from shifts joined to int_strength_intervals. Null when has_shifts is false.
+      - name: toi_pp_seconds
+        description: Time on ice on the power play in seconds, from shifts joined to int_strength_intervals. Null when has_shifts is false.
+      - name: toi_pk_seconds
+        description: Time on ice on the penalty kill in seconds, from shifts joined to int_strength_intervals. Null when has_shifts is false.
+      - name: corsi_for_5v5
+        description: Shot attempts (incl. blocked) by the skater's team at 5v5 while he was on ice. Null when has_shifts is false.
+      - name: corsi_for_all
+        description: Shot attempts (incl. blocked) by the skater's team in all situations while he was on ice. Null when has_shifts is false.
+      - name: corsi_against_5v5
+        description: Shot attempts (incl. blocked) by the opponent at 5v5 while he was on ice. Null when has_shifts is false.
+      - name: corsi_against_all
+        description: Shot attempts (incl. blocked) by the opponent in all situations while he was on ice. Null when has_shifts is false.
+      - name: fenwick_for_5v5
+        description: Unblocked shot attempts by the skater's team at 5v5 while he was on ice. Null when has_shifts is false.
+      - name: fenwick_for_all
+        description: Unblocked shot attempts by the skater's team in all situations while he was on ice. Null when has_shifts is false.
+      - name: fenwick_against_5v5
+        description: Unblocked shot attempts by the opponent at 5v5 while he was on ice. Null when has_shifts is false.
+      - name: fenwick_against_all
+        description: Unblocked shot attempts by the opponent in all situations while he was on ice. Null when has_shifts is false.
+      - name: shots_for_5v5
+        description: Shots on goal (incl. goals) by the skater's team at 5v5 while he was on ice. Null when has_shifts is false.
+      - name: shots_for_all
+        description: Shots on goal (incl. goals) by the skater's team in all situations while he was on ice. Null when has_shifts is false.
+      - name: shots_against_5v5
+        description: Shots on goal (incl. goals) by the opponent at 5v5 while he was on ice. Null when has_shifts is false.
+      - name: shots_against_all
+        description: Shots on goal (incl. goals) by the opponent in all situations while he was on ice. Null when has_shifts is false.
+      - name: goals_for_5v5
+        description: Goals by the skater's team at 5v5 while he was on ice. Null when has_shifts is false.
+      - name: goals_for_all
+        description: Goals by the skater's team in all situations while he was on ice (shootout excluded). Null when has_shifts is false.
+      - name: goals_against_5v5
+        description: Goals by the opponent at 5v5 while he was on ice. Null when has_shifts is false.
+      - name: goals_against_all
+        description: Goals by the opponent in all situations while he was on ice (shootout excluded). Null when has_shifts is false.
+      - name: point_streak_entering
+        description: Consecutive prior games in the same season with at least 1 point, entering this game. 0 if the previous game had no point or this is the player's first game of the season.
+        data_tests:
+          - not_null
+      - name: loaded_at
+        description: Timestamp when the row was loaded.
