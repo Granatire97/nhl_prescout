@@ -27,8 +27,7 @@ SELECT
     l.event_team_goalie_id,
     l.opponent_team_forward_ids,
     l.opponent_team_defenseman_ids,
-    l.opponent_team_goalie_id,
-    current_timestamp AS loaded_at
+    l.opponent_team_goalie_id
 FROM {{ ref("int_play_by_play") }} pbp
 LEFT JOIN lists l
     ON pbp.event_key = l.event_key

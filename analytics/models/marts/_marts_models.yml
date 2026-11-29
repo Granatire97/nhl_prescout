@@ -197,9 +197,7 @@ models:
       - name: opponent_team_goalie_id
         description: Goalie player ids for the opponent team
       - name: is_slot
-        description: Boolean that shows if a shot was in the slot
-      - name: load_at
-        description: Time the row was loaded into the table
+        description: True when a shot attempt is in the slot, defined once in the is_slot macro as x_norm between 69 and 89 and abs(y_norm) at most 22 (faceoff dots to the goal line). Null for non-shot events. Blocked shots use the block location, not the shot origin, so some point shots blocked low count as slot.
   - name: fct_team_games
     description: Fact table of the each team games. Two rows per game (one per team), results for completed games, scheduled future games, rest context.
     data_tests:
@@ -293,7 +291,7 @@ models:
               arguments:
                 values: ["ALL", "5v5", "PP", "PK"]
       - name: toi_seconds
-        description: The sum of duration of seconds for each bucket
+        description: Seconds in the strength bucket, from int_strength_intervals. Null for games without shift data; event counts are still filled for those games.
       - name: corsi_for
         description: Count of shot-on-goal, missed-shot, blocked-shot and goal for the team
       - name: corsi_against
