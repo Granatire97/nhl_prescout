@@ -446,3 +446,62 @@ models:
           - not_null
       - name: loaded_at
         description: Timestamp when the row was loaded.
+  - name: fct_unit_games
+    description: Units come from shift intervals, so games without shifts have no rows, F3 maenas exactly 3 forwards, at 5v5 and D2 exactly 2 D; PP is all skaters on the ice for the team on the PP
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [game_id, team_abbrev, unit_type, unit_key]
+    config:
+      persist_docs:
+        relation: true
+        columns: true
+    columns:
+      - name: season
+        description: Column that stores the season
+      - name: game_date
+        description: Column that stores the game date
+        data_tests:
+          - not_null
+      - name: game_id
+        description: Column that stores the game id
+        data_tests:
+          - not_null
+      - name: team_abbrev
+        description: Column that stores the team abbrev
+      - name: unit_type
+        description: Stores the unit type of either 3 forwards, 2 defenseman, or if situation is PP
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["F3", "D2", "PP"]
+      - name: unit_key
+        description: A string key that separates the players ids that are on the ice at the time of the unit type
+      - name: unit_players
+        description: A list of the players that are on the ice at the time of the unit type
+      - name: toi_seconds
+        description: The sum of the seconds that unit was on the ice for
+        data_tests:
+          - not_null
+      - name: corsi_for
+        description: Count of shot-on-goal, missed-shot, blocked-shot and goal for the team
+      - name: slot_corsi_for
+        description: Count of shot-on-goal, missed-shot, blocked-shot and goal for the team in slot
+      - name: corsi_against
+        description: Count of shot-on-goal, missed-shot, blocked-shot and goal against the team
+      - name: slot_corsi_against
+        description: Count of shot-on-goal, missed-shot, blocked-shot and goal against the team in slot
+      - name: fenwick_for
+        description: Count of shot-on-goal, missed-shot and goal for the team
+      - name: fenwick_against
+        description: Count of shot-on-goal, missed-shot and goal against the team
+      - name: shots_for
+        description: Count of shots by the unit
+      - name: shots_against
+        description: Count of shots against by the unit
+      - name: goals_for
+        description: Count of goals scored by the unit
+      - name: goals_against
+        description: Count of goals scored against the unit
+      - name: loaded_at
+        description: Timestamp of when the row was loaded in the table
