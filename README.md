@@ -209,6 +209,36 @@ pip install -e ".[dev]"
 pytest
 ```
 
+### PDO (report time)
+
+PDO = on-ice shooting % + on-ice save %, at 5v5. Around 100 is normal; above about 102 tends to regress. Not stored; computed from counts.
+
+Team:
+
+    SELECT team_abbrev, season,
+           round(100.0 * sum(goals_for) / sum(shots_for)
+               + 100.0 * (1 - sum(goals_against) / sum(shots_against)), 1) AS pdo_5v5
+    FROM warehouse.fct_team_game_strength
+    WHERE strength_bucket = '5v5'
+    GROUP BY team_abbrev, season;
+
+Player (games with shifts only):
+
+    SELECT player_id, team_abbrev, season,
+           round(100.0 * sum(goals_for_5v5) / sum(shots_for_5v5)
+               + 100.0 * (1 - sum(goals_against_5v5) / sum(shots_against_5v5)), 1) AS pdo_5v5
+    FROM warehouse.fct_player_games
+    WHERE has_shifts
+    GROUP BY player_id, team_abbrev, season;
+
+Slot attempt share (5v5):
+
+    SELECT team_abbrev, season,
+           round(100.0 * sum(slot_corsi_for) / (sum(slot_corsi_for) + sum(slot_corsi_against)), 1) AS slot_share_5v5
+    FROM warehouse.fct_team_game_strength
+    WHERE strength_bucket = '5v5'
+    GROUP BY team_abbrev, season;
+
 ## Project tracking
 
 Work is tracked on the [Jira board](https://mgnhlprescout.atlassian.net/jira/software/projects/SCRUM/boards/1).
