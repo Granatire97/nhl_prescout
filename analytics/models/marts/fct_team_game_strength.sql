@@ -65,6 +65,7 @@ event_for_counts AS (
             WHEN e.skater_state = '5v5' THEN '5v5'
         END AS strength_bucket,
         COUNT(*) FILTER (WHERE (e.type_desc_key = 'shot-on-goal' OR e.type_desc_key = 'missed-shot' OR e.type_desc_key = 'blocked-shot' OR e.type_desc_key = 'goal')) AS corsi_for,
+        COUNT(*) FILTER (WHERE (e.is_slot AND (e.type_desc_key = 'shot-on-goal' OR e.type_desc_key = 'missed-shot' OR e.type_desc_key = 'blocked-shot' OR e.type_desc_key = 'goal'))) AS slot_corsi_for,
         COUNT(*) FILTER (WHERE (e.type_desc_key = 'shot-on-goal' OR e.type_desc_key = 'missed-shot' OR e.type_desc_key = 'goal')) AS fenwick_for,
         COUNT(*) FILTER (WHERE (e.type_desc_key = 'shot-on-goal' OR e.type_desc_key = 'goal')) AS shots_for,
         COUNT(*) FILTER (WHERE (e.type_desc_key = 'goal')) AS goals_for
@@ -85,6 +86,7 @@ event_for_counts AS (
             WHEN e.strength_state = 'PP' THEN 'PP'
         END AS strength_bucket,
         COUNT(*) FILTER (WHERE (e.type_desc_key = 'shot-on-goal' OR e.type_desc_key = 'missed-shot' OR e.type_desc_key = 'blocked-shot' OR e.type_desc_key = 'goal')) AS corsi_for,
+        COUNT(*) FILTER (WHERE (e.is_slot AND (e.type_desc_key = 'shot-on-goal' OR e.type_desc_key = 'missed-shot' OR e.type_desc_key = 'blocked-shot' OR e.type_desc_key = 'goal'))) AS slot_corsi_for,
         COUNT(*) FILTER (WHERE (e.type_desc_key = 'shot-on-goal' OR e.type_desc_key = 'missed-shot' OR e.type_desc_key = 'goal')) AS fenwick_for,
         COUNT(*) FILTER (WHERE (e.type_desc_key = 'shot-on-goal' OR e.type_desc_key = 'goal')) AS shots_for,
         COUNT(*) FILTER (WHERE (e.type_desc_key = 'goal')) AS goals_for
@@ -105,6 +107,7 @@ event_for_counts AS (
             WHEN e.strength_state = 'PK' THEN 'PK'
         END AS strength_bucket,
         COUNT(*) FILTER (WHERE (e.type_desc_key = 'shot-on-goal' OR e.type_desc_key = 'missed-shot' OR e.type_desc_key = 'blocked-shot' OR e.type_desc_key = 'goal')) AS corsi_for,
+        COUNT(*) FILTER (WHERE (e.is_slot AND (e.type_desc_key = 'shot-on-goal' OR e.type_desc_key = 'missed-shot' OR e.type_desc_key = 'blocked-shot' OR e.type_desc_key = 'goal'))) AS slot_corsi_for,
         COUNT(*) FILTER (WHERE (e.type_desc_key = 'shot-on-goal' OR e.type_desc_key = 'missed-shot' OR e.type_desc_key = 'goal')) AS fenwick_for,
         COUNT(*) FILTER (WHERE (e.type_desc_key = 'shot-on-goal' OR e.type_desc_key = 'goal')) AS shots_for,
         COUNT(*) FILTER (WHERE (e.type_desc_key = 'goal')) AS goals_for
@@ -123,6 +126,7 @@ event_for_counts AS (
         END AS opponent_abbrev,
         'ALL' AS strength_bucket,
         COUNT(*) FILTER (WHERE (e.type_desc_key = 'shot-on-goal' OR e.type_desc_key = 'missed-shot' OR e.type_desc_key = 'blocked-shot' OR e.type_desc_key = 'goal')) AS corsi_for,
+        COUNT(*) FILTER (WHERE (e.is_slot AND (e.type_desc_key = 'shot-on-goal' OR e.type_desc_key = 'missed-shot' OR e.type_desc_key = 'blocked-shot' OR e.type_desc_key = 'goal'))) AS slot_corsi_for,
         COUNT(*) FILTER (WHERE (e.type_desc_key = 'shot-on-goal' OR e.type_desc_key = 'missed-shot' OR e.type_desc_key = 'goal')) AS fenwick_for,
         COUNT(*) FILTER (WHERE (e.type_desc_key = 'shot-on-goal' OR e.type_desc_key = 'goal')) AS shots_for,
         COUNT(*) FILTER (WHERE (e.type_desc_key = 'goal')) AS goals_for
@@ -138,14 +142,16 @@ events_with_against AS (
                  CASE b.strength_bucket WHEN 'PP' THEN 'PK'
                                         WHEN 'PK' THEN 'PP'
                                         ELSE b.strength_bucket END) AS strength_bucket,
-        coalesce(a.corsi_for, 0)   AS corsi_for,
-        coalesce(a.fenwick_for, 0) AS fenwick_for,
-        coalesce(a.shots_for, 0)   AS shots_for,
-        coalesce(a.goals_for, 0)   AS goals_for,
-        coalesce(b.corsi_for, 0)   AS corsi_against,
-        coalesce(b.fenwick_for, 0) AS fenwick_against,
-        coalesce(b.shots_for, 0)   AS shots_against,
-        coalesce(b.goals_for, 0)   AS goals_against
+        coalesce(a.corsi_for, 0)       AS corsi_for,
+        coalesce(a.slot_corsi_for, 0)  AS slot_corsi_for,
+        coalesce(a.fenwick_for, 0)     AS fenwick_for,
+        coalesce(a.shots_for, 0)       AS shots_for,
+        coalesce(a.goals_for, 0)       AS goals_for,
+        coalesce(b.corsi_for, 0)       AS corsi_against,
+        coalesce(b.slot_corsi_for, 0)  AS slot_corsi_against,
+        coalesce(b.fenwick_for, 0)     AS fenwick_against,
+        coalesce(b.shots_for, 0)       AS shots_against,
+        coalesce(b.goals_for, 0)       AS goals_against
     FROM event_for_counts a
     FULL OUTER JOIN event_for_counts b
         ON a.game_id = b.game_id
@@ -158,16 +164,22 @@ events_with_against AS (
 ),
 game_info AS(
     SELECT 
-        sb.*,
+        tg.game_id,
         tg.game_date,
         tg.opponent,
         tg.is_home,
         tg.season, 
-        tg.game_type
-    FROM strength_bucket sb
-    JOIN {{ref("fct_team_games")}} tg 
+        tg.game_type,
+        tg.team_abbrev,
+        b.strength_bucket, 
+        sb.toi_seconds
+    FROM {{ref("fct_team_games")}} tg 
+    CROSS JOIN (VALUES ('ALL'), ('5v5'), ('PP'), ('PK')) AS b(strength_bucket)
+    LEFT JOIN strength_bucket sb 
         ON sb.game_id = tg.game_id
         AND sb.team_abbrev = tg.team_abbrev
+        AND sb.strength_bucket = b.strength_bucket
+    WHERE tg.decision IS NOT NULL 
 )
 SELECT 
     g.season,
@@ -180,7 +192,9 @@ SELECT
     g.strength_bucket,
     g.toi_seconds,
     coalesce(e.corsi_for, 0) AS corsi_for,
+    coalesce(e.slot_corsi_for, 0) AS slot_corsi_for,
     coalesce(e.corsi_against, 0) AS corsi_against,
+    coalesce(e.slot_corsi_against, 0) AS slot_corsi_against,
     coalesce(e.fenwick_for, 0) AS fenwick_for,
     coalesce(e.fenwick_against, 0) AS fenwick_against,
     coalesce(e.shots_for, 0) AS shots_for,

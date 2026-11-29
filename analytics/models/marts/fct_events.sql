@@ -19,12 +19,16 @@ WITH lists AS (
 )
 SELECT
     pbp.*,
+    CASE 
+        WHEN type_desc_key IN ('shot-on-goal', 'missed-shot', 'blocked-shot', 'goal') THEN {{ is_slot('x_norm', 'y_norm') }}
+    END AS is_slot,
     l.event_team_forward_ids,
     l.event_team_defenseman_ids,
     l.event_team_goalie_id,
     l.opponent_team_forward_ids,
     l.opponent_team_defenseman_ids,
-    l.opponent_team_goalie_id
+    l.opponent_team_goalie_id,
+    current_timestamp AS loaded_at
 FROM {{ ref("int_play_by_play") }} pbp
 LEFT JOIN lists l
     ON pbp.event_key = l.event_key

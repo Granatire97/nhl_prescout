@@ -196,6 +196,10 @@ models:
         description: Defenseman player ids for the opponent team
       - name: opponent_team_goalie_id
         description: Goalie player ids for the opponent team
+      - name: is_slot
+        description: Boolean that shows if a shot was in the slot
+      - name: load_at
+        description: Time the row was loaded into the table
   - name: fct_team_games
     description: Fact table of the each team games. Two rows per game (one per team), results for completed games, scheduled future games, rest context.
     data_tests:
@@ -294,6 +298,10 @@ models:
         description: Count of shot-on-goal, missed-shot, blocked-shot and goal for the team
       - name: corsi_against
         description: Count of shot-on-goal, missed-shot, blocked-shot and goal against the team
+      - name: slot_corsi_for
+        description: Count of shot-on-goal, missed-shot, blocked-shot and goal for the team in slot
+      - name: slot_corsi_against
+        description: Count of shot-on-goal, missed-shot, blocked-shot and goal against the team in slot
       - name: fenwick_for
         description: Count of shot-on-goal, missed-shot and goal for the team
       - name: fenwick_against
@@ -402,6 +410,14 @@ models:
         description: Shot attempts (incl. blocked) by the opponent at 5v5 while he was on ice. Null when has_shifts is false.
       - name: corsi_against_all
         description: Shot attempts (incl. blocked) by the opponent in all situations while he was on ice. Null when has_shifts is false.
+      - name: slot_corsi_for_5v5
+        description: Shot attempts in slot (incl. blocked) by the skater's team at 5v5 while he was on ice. Null when has_shifts is false.
+      - name: slot_corsi_for_all
+        description: Shot attempts (incl. blocked) by the skater's team in all situations while he was on ice in slot. Null when has_shifts is false.
+      - name: slot_corsi_against_5v5
+        description: Shot attempts in slot (incl. blocked) by the opponent at 5v5 while he was on ice. Null when has_shifts is false.
+      - name: slot_corsi_against_all
+        description: Shot attempts (incl. blocked) by the opponent in all situations while he was on ice in slot. Null when has_shifts is false.
       - name: fenwick_for_5v5
         description: Unblocked shot attempts by the skater's team at 5v5 while he was on ice. Null when has_shifts is false.
       - name: fenwick_for_all
