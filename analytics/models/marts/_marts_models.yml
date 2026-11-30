@@ -505,3 +505,98 @@ models:
         description: Count of goals scored against the unit
       - name: loaded_at
         description: Timestamp of when the row was loaded in the table
+  - name: fct_goalie_games
+    description:
+      Fact table for goalie games. One row per game_id and player_id, based on stg_boxscore_players
+      (goalies included, players excluded), so every pbp-usable game is covered. Shots against and goals against
+      are filled for every game. Included counts for shot distance and shot type as well. Counts only; rates and percentages are computed
+      at report time.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [game_id, player_id]
+    config:
+      persist_docs:
+        relation: true
+        columns: true
+    columns:
+      - name: season
+        description: The hockey season identifier (e.g., 20252026).
+        data_tests:
+          - not_null
+      - name: game_date
+        description: The date the game was played.
+        data_tests:
+          - not_null
+      - name: game_id
+        description: Unique identifier for the game.
+        data_tests:
+          - not_null
+      - name: player_id
+        description: Unique identifier for the goalie.
+        data_tests:
+          - not_null
+      - name: team_abbrev
+        description: Three-letter abbreviation for the goalie's team.
+        data_tests:
+          - not_null
+      - name: is_starter
+        description: Boolean flag indicating whether the goalie started the game.
+      - name: toi_seconds
+        description: Total time on ice for the goalie in seconds.
+      - name: opponent
+        description: Three-letter abbreviation for the opposing team.
+      - name: shots_against
+        description: Total shots faced by the goalie across all situations.
+      - name: goals_against
+        description: Total goals allowed by the goalie across all situations.
+      - name: shots_against_5v5
+        description: Shots faced during 5-on-5 even-strength play.
+      - name: goals_against_5v5
+        description: Goals allowed during 5-on-5 even-strength play.
+      - name: shots_against_pk
+        description: Shots faced while shorthanded (penalty kill).
+      - name: goals_against_pk
+        description: Goals allowed while shorthanded (penalty kill).
+      - name: shots_against_under20
+        description: Shots faced from under 20 feet.
+      - name: shots_against_20to40
+        description: Shots faced from between 20 and 40 feet.
+      - name: shots_against_40plus
+        description: Shots faced from 40 feet or further.
+      - name: goals_against_under20
+        description: Goals allowed on shots from under 20 feet.
+      - name: goals_against_20to40
+        description: Goals allowed on shots from between 20 and 40 feet.
+      - name: goals_against_40plus
+        description: Goals allowed on shots from 40 feet or further.
+      - name: shots_against_tip_ins
+        description: Tip-in shots faced.
+      - name: goals_against_tip_ins
+        description: Goals allowed on tip-in shots.
+      - name: shots_against_deflected
+        description: Deflected shots faced.
+      - name: goals_against_deflected
+        description: Goals allowed on deflected shots.
+      - name: shots_against_backhand
+        description: Backhand shots faced.
+      - name: goals_against_backhand
+        description: Goals allowed on backhand shots.
+      - name: shots_against_slap
+        description: Slap shots faced.
+      - name: goals_against_slap
+        description: Goals allowed on slap shots.
+      - name: shots_against_wrist
+        description: Wrist shots faced.
+      - name: goals_against_wrist
+        description: Goals allowed on wrist shots.
+      - name: shots_against_snap
+        description: Snap shots faced.
+      - name: goals_against_snap
+        description: Goals allowed on snap shots.
+      - name: shots_against_other
+        description: Shots faced from other or unclassified shot types.
+      - name: goals_against_other
+        description: Goals allowed on other or unclassified shot types.
+      - name: loaded_at
+        description: Timestamp indicating when the record was loaded into the warehouse.

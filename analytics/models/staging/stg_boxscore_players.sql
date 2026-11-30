@@ -39,5 +39,6 @@ SELECT
     (stats->>'goalsAgainst')::INT AS goals_against,
     ROUND((stats->>'savePctg')::DOUBLE, 3) AS save_pct,
     stats->>'decision' AS game_decision,
+    (stats->>'starter')::BOOLEAN AS is_starter,
     current_timestamp AS loaded_at
 FROM {{source('raw', 'boxscore_players') }}
