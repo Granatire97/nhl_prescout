@@ -3,8 +3,9 @@ WITH goalie_info AS (
     SELECT 
         g.game_id,
         g.team_abbrev,
-        g.toi_seconds
+        SUM(g.toi_seconds) AS toi_seconds
     FROM {{ref("fct_goalie_games")}} g
+    GROUP BY g.game_id, g.team_abbrev
 ),
 events_info AS (
     SELECT 
