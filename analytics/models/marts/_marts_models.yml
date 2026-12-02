@@ -600,3 +600,118 @@ models:
         description: Goals allowed on other or unclassified shot types.
       - name: loaded_at
         description: Timestamp indicating when the record was loaded into the warehouse.
+  - name: fct_team_special_teams
+    description: Game-level team power-play and penalty-kill summary statistics.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [game_id, team_abbrev]
+    config:
+      persist_docs:
+        relation: true
+        columns: true
+    columns:
+      - name: season
+        description: 8-digit NHL season identifier (e.g., 20252026).
+        data_tests:
+          - not_null
+      - name: game_id
+        description: Unique 10-digit NHL game identifier.
+        data_tests:
+          - not_null
+      - name: game_date
+        description: Calendar date on which the game was played (YYYY-MM-DD).
+        data_tests:
+          - not_null
+      - name: game_type
+        description: NHL game type code (1 = Preseason, 2 = Regular Season, 3 = Playoffs).
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3]
+      - name: team_abbrev
+        description: Three-letter abbreviation for the focal team (e.g., SEA).
+        data_tests:
+          - not_null
+      - name: opponent
+        description: Three-letter abbreviation for the opposing team (e.g., NYR).
+        data_tests:
+          - not_null
+      - name: pp_toi_seconds
+        description: Total power-play time on ice in seconds for the focal team.
+      - name: pp_goals_for
+        description: Power-play goals scored by the focal team.
+        data_tests:
+          - not_null
+      - name: sh_goals_for
+        description: Shorthanded goals scored by the focal team while on the penalty kill.
+        data_tests:
+          - not_null
+      - name: pp_goals_against
+        description: Power-play goals allowed by the focal team while shorthanded.
+        data_tests:
+          - not_null
+      - name: sh_goals_against
+        description: Shorthanded goals allowed by the focal team while on the power play.
+        data_tests:
+          - not_null
+      - name: pp_opportunities
+        description: Total number of power-play opportunities awarded to the focal team.
+        data_tests:
+          - not_null
+      - name: times_shorthanded
+        description: Total number of times the focal team was shorthanded (penalty-kill opportunities).
+        data_tests:
+          - not_null
+      - name: loaded_at
+        description: Timestamp when the record was ingested or transformed into the warehouse.
+        data_tests:
+          - not_null
+  - name: fct_player_penalties
+    description: Period-level player penalties taken, penalty minutes, and penalties drawn per game.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [game_id, player_id, period]
+    config:
+      persist_docs:
+        relation: true
+        columns: true
+    columns:
+      - name: game_id
+        description: Unique 10-digit NHL game identifier.
+        data_tests:
+          - not_null
+      - name: team_abbrev
+        description: Three-letter abbreviation for the player's team (e.g., TOR, TBL).
+        data_tests:
+          - not_null
+      - name: player_id
+        description: Unique NHL player identifier.
+        data_tests:
+          - not_null
+      - name: period
+        description: Game period number (1-3 for regulation, 4+ for overtime/shootout).
+        data_tests:
+          - not_null
+      - name: penalties_taken
+        description: Total number of penalties committed by the player in the period.
+        data_tests:
+          - not_null
+      - name: pim
+        description: Total penalty minutes assessed to the player in the period.
+        data_tests:
+          - not_null
+      - name: penalties_drawn
+        description: Total number of penalties drawn by the player in the period.
+        data_tests:
+          - not_null
+      - name: penalty_types
+        description: List of penalty infraction slugs committed by the player in the period (empty list if none).
+        data_tests:
+          - not_null
+      - name: loaded_at
+        description: Timestamp when the record was ingested or transformed into the warehouse.
+        data_tests:
+          - not_null
