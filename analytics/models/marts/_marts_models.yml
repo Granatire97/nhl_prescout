@@ -601,7 +601,18 @@ models:
       - name: loaded_at
         description: Timestamp indicating when the record was loaded into the warehouse.
   - name: fct_team_special_teams
-    description: Game-level team power-play and penalty-kill summary statistics.
+    description: >
+      Game-level power-play and penalty-kill summary, one row per played team-game
+      (base: the PP row of fct_team_game_strength). PP opportunities rule: penalties with
+      typeCode MIN, BEN, MAJ or MAT (duration 2, 4 or 5) count. At each moment
+      (game_id + event_game_seconds), penalties of the same duration on both teams cancel
+      each other out (coincidental minors, fighting majors). Each penalty left over makes the
+      penalized team shorthanded once and gives the opponent one opportunity; a double minor
+      counts as one. Misconducts (MIS, GAM) and penalty-shot awards (PS) never count.
+      PP goals include goals where the scoring team's skaters, minus its extra attacker when
+      its goalie is pulled, outnumber the opponent's skaters, minus their extra attacker when
+      their goalie is pulled (covers 6v4 EA and shorthanded empty-net goals). pp_toi_seconds
+      is null for games without shift data.
     data_tests:
       - dbt_utils.unique_combination_of_columns:
           arguments:
@@ -669,7 +680,11 @@ models:
         data_tests:
           - not_null
   - name: fct_player_penalties
-    description: Period-level player penalties taken, penalty minutes, and penalties drawn per game.
+    description: >
+      Period-level player penalties, one row per game, player and period. penalties_taken and
+      pim come from committedByPlayerId (typeCode MIN, MAJ, MAT, MIS, GAM); penalties_drawn
+      from drawnByPlayerId. Players who only drew penalties still get a row. Bench minors
+      (no committing player) and penalty-shot infractions (PS) are excluded.
     data_tests:
       - dbt_utils.unique_combination_of_columns:
           arguments:

@@ -10,8 +10,8 @@ WITH penalty_info AS (
         game_id,
         event_team_abbrev AS team_abbrev,
         opponent AS opponent, 
-        details->>'committedByPlayerId' AS player_id,
-        details->>'drawnByPlayerId' AS opponent_id,
+        (details->>'committedByPlayerId')::BIGINT AS player_id,
+        (details->>'drawnByPlayerId')::BIGINT AS opponent_id,
         period,
         details->>'typeCode' AS penalty_type,
         (details->>'duration')::INT AS pim,
@@ -19,7 +19,6 @@ WITH penalty_info AS (
     FROM {{ ref("fct_events") }}
     WHERE type_desc_key = 'penalty'
     AND (details->>'typeCode') IN ('MIN', 'MAJ', 'MAT', 'MIS', 'GAM')
-    AND game_id = 2025020461
 ),
 penalties_taken AS (
     SELECT 
@@ -61,4 +60,3 @@ FULL JOIN penalties_drawn d
     AND t.team_abbrev = d.team_abbrev
     AND t.player_id = d.player_id
     AND t.period = d.period
-ORDER BY game_id, period, player_id
