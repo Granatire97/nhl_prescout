@@ -1,0 +1,1108 @@
+{
+  "$ref": "#/definitions/PrescoutData",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "Confidence": {
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ],
+      "type": "string"
+    },
+    "FaceoffsData": {
+      "additionalProperties": false,
+      "properties": {
+        "centers": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "defensiveZone": {
+                "$ref": "#/definitions/Stat%3Cstring%3E"
+              },
+              "evenStrength": {
+                "$ref": "#/definitions/Stat%3Cstring%3E"
+              },
+              "name": {
+                "type": "string"
+              },
+              "neutralZone": {
+                "$ref": "#/definitions/Stat%3Cstring%3E"
+              },
+              "offensiveZone": {
+                "$ref": "#/definitions/Stat%3Cstring%3E"
+              },
+              "overall": {
+                "$ref": "#/definitions/Stat%3Cstring%3E"
+              },
+              "penaltyKill": {
+                "$ref": "#/definitions/Stat%3Cstring%3E"
+              },
+              "powerPlay": {
+                "$ref": "#/definitions/Stat%3Cstring%3E"
+              }
+            },
+            "required": [
+              "name",
+              "overall",
+              "offensiveZone",
+              "neutralZone",
+              "defensiveZone",
+              "evenStrength",
+              "powerPlay",
+              "penaltyKill"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "detroitCenters": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "matchupMatrix": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "opponent": {
+                "type": "string"
+              },
+              "values": {
+                "items": {
+                  "$ref": "#/definitions/Stat%3Cstring%3E"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "opponent",
+              "values"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "postWinShotAttempts": {
+          "$ref": "#/definitions/Stat%3Cstring%3E"
+        },
+        "videoChecks": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "centers",
+        "detroitCenters",
+        "matchupMatrix",
+        "postWinShotAttempts",
+        "videoChecks"
+      ],
+      "type": "object"
+    },
+    "GameStateData": {
+      "additionalProperties": false,
+      "properties": {
+        "emptyNetPull": {
+          "$ref": "#/definitions/Stat%3Cstring%3E"
+        },
+        "goalsByPeriod": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "against": {
+                "$ref": "#/definitions/Stat%3Cnumber%3E"
+              },
+              "for": {
+                "$ref": "#/definitions/Stat%3Cnumber%3E"
+              },
+              "period": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "period",
+              "for",
+              "against"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "leagueEmptyNetPull": {
+          "$ref": "#/definitions/Stat%3Cstring%3E"
+        },
+        "shotRates": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "against": {
+                "$ref": "#/definitions/Stat%3Cnumber%3E"
+              },
+              "for": {
+                "$ref": "#/definitions/Stat%3Cnumber%3E"
+              },
+              "state": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "state",
+              "for",
+              "against"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "videoChecks": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "shotRates",
+        "goalsByPeriod",
+        "emptyNetPull",
+        "leagueEmptyNetPull",
+        "videoChecks"
+      ],
+      "type": "object"
+    },
+    "GmPlayer": {
+      "additionalProperties": false,
+      "properties": {
+        "age": {
+          "$ref": "#/definitions/Stat%3Cnumber%3E"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "onIceExpectedGoalsPct": {
+          "$ref": "#/definitions/Stat%3Cstring%3E"
+        },
+        "onIceGoalsPct": {
+          "$ref": "#/definitions/Stat%3Cstring%3E"
+        },
+        "position": {
+          "type": "string"
+        },
+        "shotMap": {
+          "items": {
+            "$ref": "#/definitions/RinkPoint"
+          },
+          "type": "array"
+        },
+        "shotSpeed": {
+          "$ref": "#/definitions/Stat%3Cstring%3E"
+        },
+        "toi": {
+          "additionalProperties": false,
+          "properties": {
+            "evenStrength": {
+              "$ref": "#/definitions/Stat%3Cstring%3E"
+            },
+            "penaltyKill": {
+              "$ref": "#/definitions/Stat%3Cstring%3E"
+            },
+            "powerPlay": {
+              "$ref": "#/definitions/Stat%3Cstring%3E"
+            }
+          },
+          "required": [
+            "evenStrength",
+            "powerPlay",
+            "penaltyKill"
+          ],
+          "type": "object"
+        },
+        "topSpeed": {
+          "$ref": "#/definitions/Stat%3Cstring%3E"
+        },
+        "zoneStarts": {
+          "$ref": "#/definitions/Stat%3Cstring%3E"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "position",
+        "age",
+        "toi",
+        "zoneStarts",
+        "onIceGoalsPct",
+        "onIceExpectedGoalsPct",
+        "topSpeed",
+        "shotSpeed",
+        "shotMap",
+        "notes"
+      ],
+      "type": "object"
+    },
+    "GmSummaryData": {
+      "additionalProperties": false,
+      "properties": {
+        "sustainability": {
+          "additionalProperties": false,
+          "properties": {
+            "expectedPdo": {
+              "$ref": "#/definitions/Stat%3Cnumber%3E"
+            },
+            "expectedSavePct": {
+              "$ref": "#/definitions/Stat%3Cstring%3E"
+            },
+            "expectedShootingPct": {
+              "$ref": "#/definitions/Stat%3Cstring%3E"
+            },
+            "pdo": {
+              "$ref": "#/definitions/Stat%3Cnumber%3E"
+            },
+            "regressionFlag": {
+              "$ref": "#/definitions/Stat%3Cstring%3E"
+            },
+            "savePct": {
+              "$ref": "#/definitions/Stat%3Cstring%3E"
+            },
+            "shootingPct": {
+              "$ref": "#/definitions/Stat%3Cstring%3E"
+            }
+          },
+          "required": [
+            "shootingPct",
+            "expectedShootingPct",
+            "savePct",
+            "expectedSavePct",
+            "pdo",
+            "expectedPdo",
+            "regressionFlag"
+          ],
+          "type": "object"
+        },
+        "videoChecks": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "sustainability",
+        "videoChecks"
+      ],
+      "type": "object"
+    },
+    "GoalieData": {
+      "additionalProperties": false,
+      "properties": {
+        "lastTen": {
+          "items": {
+            "$ref": "#/definitions/TrendPoint"
+          },
+          "type": "array"
+        },
+        "name": {
+          "type": "string"
+        },
+        "shotTypes": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "stat": {
+                "$ref": "#/definitions/Stat%3Cstring%3E"
+              },
+              "type": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "stat"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "videoChecks": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "zones": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "stat": {
+                "$ref": "#/definitions/Stat%3Cstring%3E"
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "label",
+              "x",
+              "y",
+              "stat"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "zones",
+        "lastTen",
+        "shotTypes",
+        "videoChecks"
+      ],
+      "type": "object"
+    },
+    "HeadToHeadData": {
+      "additionalProperties": false,
+      "properties": {
+        "meetings": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "date": {
+                "type": "string"
+              },
+              "expectedGoals": {
+                "$ref": "#/definitions/Stat%3Cstring%3E"
+              },
+              "result": {
+                "type": "string"
+              },
+              "season": {
+                "type": "string"
+              },
+              "shots": {
+                "$ref": "#/definitions/Stat%3Cstring%3E"
+              },
+              "specialTeams": {
+                "$ref": "#/definitions/Stat%3Cstring%3E"
+              }
+            },
+            "required": [
+              "season",
+              "date",
+              "result",
+              "shots",
+              "expectedGoals",
+              "specialTeams"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "meetings"
+      ],
+      "type": "object"
+    },
+    "PlayerLineupEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "position": {
+          "type": "string"
+        },
+        "toi": {
+          "$ref": "#/definitions/Stat%3Cstring%3E"
+        },
+        "trend": {
+          "$ref": "#/definitions/Stat%3C(%22up%22%7C%22down%22%7C%22flat%22)%3E"
+        }
+      },
+      "required": [
+        "name",
+        "position",
+        "toi",
+        "trend"
+      ],
+      "type": "object"
+    },
+    "PlayerTargetsData": {
+      "additionalProperties": false,
+      "properties": {
+        "pressure": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "forecheckNote": {
+                "type": "string"
+              },
+              "giveaways": {
+                "$ref": "#/definitions/Stat%3Cnumber%3E"
+              },
+              "name": {
+                "type": "string"
+              },
+              "position": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "position",
+              "giveaways",
+              "forecheckNote"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "videoChecks": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "watch": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "position": {
+                "type": "string"
+              },
+              "shotSpeed": {
+                "$ref": "#/definitions/Stat%3Cstring%3E"
+              },
+              "threatNote": {
+                "type": "string"
+              },
+              "topSpeed": {
+                "$ref": "#/definitions/Stat%3Cstring%3E"
+              }
+            },
+            "required": [
+              "name",
+              "position",
+              "topSpeed",
+              "shotSpeed",
+              "threatNote"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "pressure",
+        "watch",
+        "videoChecks"
+      ],
+      "type": "object"
+    },
+    "PrescoutData": {
+      "additionalProperties": false,
+      "properties": {
+        "coach": {
+          "additionalProperties": false,
+          "properties": {
+            "faceoffs": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/FaceoffsData"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "gameState": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/GameStateData"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "goalie": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/GoalieData"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "playerTargets": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/PlayerTargetsData"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "specialTeams": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/SpecialTeamsData"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "summary": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/SummaryData"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "summary",
+            "specialTeams",
+            "faceoffs",
+            "goalie",
+            "gameState",
+            "playerTargets"
+          ],
+          "type": "object"
+        },
+        "gm": {
+          "additionalProperties": false,
+          "properties": {
+            "headToHead": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/HeadToHeadData"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "players": {
+              "anyOf": [
+                {
+                  "items": {
+                    "$ref": "#/definitions/GmPlayer"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "rosterChanges": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/RosterChangesData"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "standings": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/StandingsData"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "summary": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/GmSummaryData"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "summary",
+            "rosterChanges",
+            "standings",
+            "headToHead",
+            "players"
+          ],
+          "type": "object"
+        },
+        "meta": {
+          "additionalProperties": false,
+          "properties": {
+            "dataThroughDate": {
+              "type": "string"
+            },
+            "gameDate": {
+              "type": "string"
+            },
+            "generatedAt": {
+              "type": "string"
+            },
+            "homeAway": {
+              "enum": [
+                "home",
+                "away"
+              ],
+              "type": "string"
+            },
+            "opponent": {
+              "type": "string"
+            },
+            "schemaVersion": {
+              "type": "string"
+            },
+            "team": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "schemaVersion",
+            "generatedAt",
+            "team",
+            "opponent",
+            "gameDate",
+            "homeAway",
+            "dataThroughDate"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "meta",
+        "coach",
+        "gm"
+      ],
+      "type": "object"
+    },
+    "RinkPoint": {
+      "additionalProperties": false,
+      "properties": {
+        "danger": {
+          "type": "number"
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "danger"
+      ],
+      "type": "object"
+    },
+    "RosterChangesData": {
+      "additionalProperties": false,
+      "properties": {
+        "changes": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "change": {
+                "type": "string"
+              },
+              "date": {
+                "type": "string"
+              },
+              "detail": {
+                "type": "string"
+              },
+              "player": {
+                "type": "string"
+              },
+              "status": {
+                "$ref": "#/definitions/Stat%3Cstring%3E"
+              }
+            },
+            "required": [
+              "date",
+              "player",
+              "change",
+              "detail",
+              "status"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "changes"
+      ],
+      "type": "object"
+    },
+    "SpecialTeamsData": {
+      "additionalProperties": false,
+      "properties": {
+        "leagueZoneTime": {
+          "$ref": "#/definitions/Stat%3Cstring%3E"
+        },
+        "penalties": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "drawn": {
+                "$ref": "#/definitions/Stat%3Cnumber%3E"
+              },
+              "period": {
+                "$ref": "#/definitions/Stat%3Cstring%3E"
+              },
+              "player": {
+                "type": "string"
+              },
+              "taken": {
+                "$ref": "#/definitions/Stat%3Cnumber%3E"
+              }
+            },
+            "required": [
+              "player",
+              "taken",
+              "drawn",
+              "period"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "powerPlayUnits": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "players": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "name",
+              "players"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "shotMap": {
+          "items": {
+            "$ref": "#/definitions/RinkPoint"
+          },
+          "type": "array"
+        },
+        "videoChecks": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "zoneTime": {
+          "$ref": "#/definitions/Stat%3Cstring%3E"
+        }
+      },
+      "required": [
+        "powerPlayUnits",
+        "shotMap",
+        "zoneTime",
+        "leagueZoneTime",
+        "penalties",
+        "videoChecks"
+      ],
+      "type": "object"
+    },
+    "StandingsData": {
+      "additionalProperties": false,
+      "properties": {
+        "detroitMeaning": {
+          "type": "string"
+        },
+        "opponentMeaning": {
+          "type": "string"
+        },
+        "playoffGap": {
+          "$ref": "#/definitions/Stat%3Cstring%3E"
+        },
+        "pointsPace": {
+          "$ref": "#/definitions/Stat%3Cnumber%3E"
+        }
+      },
+      "required": [
+        "pointsPace",
+        "playoffGap",
+        "opponentMeaning",
+        "detroitMeaning"
+      ],
+      "type": "object"
+    },
+    "Stat<(\"up\"|\"down\"|\"flat\")>": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "$ref": "#/definitions/Confidence"
+        },
+        "isEstimate": {
+          "type": "boolean"
+        },
+        "sampleSize": {
+          "type": "number"
+        },
+        "value": {
+          "enum": [
+            "up",
+            "down",
+            "flat"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "sampleSize",
+        "confidence"
+      ],
+      "type": "object"
+    },
+    "Stat<boolean>": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "$ref": "#/definitions/Confidence"
+        },
+        "isEstimate": {
+          "type": "boolean"
+        },
+        "sampleSize": {
+          "type": "number"
+        },
+        "value": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "value",
+        "sampleSize",
+        "confidence"
+      ],
+      "type": "object"
+    },
+    "Stat<number>": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "$ref": "#/definitions/Confidence"
+        },
+        "isEstimate": {
+          "type": "boolean"
+        },
+        "sampleSize": {
+          "type": "number"
+        },
+        "value": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "value",
+        "sampleSize",
+        "confidence"
+      ],
+      "type": "object"
+    },
+    "Stat<string>": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "$ref": "#/definitions/Confidence"
+        },
+        "isEstimate": {
+          "type": "boolean"
+        },
+        "sampleSize": {
+          "type": "number"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "sampleSize",
+        "confidence"
+      ],
+      "type": "object"
+    },
+    "SummaryData": {
+      "additionalProperties": false,
+      "properties": {
+        "backToBack": {
+          "$ref": "#/definitions/Stat%3Cboolean%3E"
+        },
+        "defensePairs": {
+          "items": {
+            "items": {
+              "$ref": "#/definitions/PlayerLineupEntry"
+            },
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "forwardLines": {
+          "items": {
+            "items": {
+              "$ref": "#/definitions/PlayerLineupEntry"
+            },
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "goalie": {
+          "additionalProperties": false,
+          "properties": {
+            "lastTenSavePct": {
+              "$ref": "#/definitions/Stat%3Cstring%3E"
+            },
+            "name": {
+              "type": "string"
+            },
+            "savePct": {
+              "$ref": "#/definitions/Stat%3Cstring%3E"
+            },
+            "startConfidence": {
+              "$ref": "#/definitions/Stat%3Cstring%3E"
+            }
+          },
+          "required": [
+            "name",
+            "savePct",
+            "lastTenSavePct",
+            "startConfidence"
+          ],
+          "type": "object"
+        },
+        "keys": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "insight": {
+                "type": "string"
+              },
+              "stat": {
+                "$ref": "#/definitions/Stat%3Cstring%3E"
+              },
+              "title": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "title",
+              "insight",
+              "stat"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "lastTen": {
+          "$ref": "#/definitions/Stat%3Cstring%3E"
+        },
+        "penaltyKill": {
+          "$ref": "#/definitions/Stat%3Cstring%3E"
+        },
+        "penaltyKillRank": {
+          "$ref": "#/definitions/Stat%3Cstring%3E"
+        },
+        "powerPlay": {
+          "$ref": "#/definitions/Stat%3Cstring%3E"
+        },
+        "powerPlayRank": {
+          "$ref": "#/definitions/Stat%3Cstring%3E"
+        },
+        "record": {
+          "$ref": "#/definitions/Stat%3Cstring%3E"
+        },
+        "restDays": {
+          "$ref": "#/definitions/Stat%3Cnumber%3E"
+        },
+        "videoChecks": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "record",
+        "lastTen",
+        "restDays",
+        "backToBack",
+        "keys",
+        "forwardLines",
+        "defensePairs",
+        "goalie",
+        "powerPlay",
+        "powerPlayRank",
+        "penaltyKill",
+        "penaltyKillRank",
+        "videoChecks"
+      ],
+      "type": "object"
+    },
+    "TrendPoint": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "value": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "label",
+        "value"
+      ],
+      "type": "object"
+    }
+  }
+}

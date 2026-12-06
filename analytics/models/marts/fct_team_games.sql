@@ -115,3 +115,4 @@ SELECT
     *,
     current_timestamp AS loaded_at
 FROM rest_days_game_number
+

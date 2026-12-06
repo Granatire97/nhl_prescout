@@ -17,3 +17,12 @@ STANDINGS_ENDPOINT = "/v1/standings/{date}"
 
 # Duckdb Warehouse
 DB_PATH = ROOT / "data" / "pre_scout_warehouse.duckdb"
+
+# SCHEMA JSON
+SCHEMA_PATH = ROOT / "pipeline" / "reporting" / "prescout.schema.json"
+
+# REPORT JSON
+REPORT_JSON = ROOT / "app" / "public" / "data" / "latest.json"
+
+# GAME JSON
+GAME_JSON = ROOT / "app" / "public" / "data" 
