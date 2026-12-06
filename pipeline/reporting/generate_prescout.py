@@ -5,6 +5,7 @@ from typing import Any
 from datetime import UTC, datetime, timezone
 from pipeline.endpoints import DB_PATH, SCHEMA_PATH, REPORT_JSON, GAME_JSON
 from jsonschema import Draft7Validator
+from zoneinfo import ZoneInfo
 
 
 def build_meta(con: duckdb.DuckDBPyConnection, team_abbrev: str) -> dict:
@@ -139,7 +140,8 @@ if __name__ == "__main__":
 
     latest_path = Path(REPORT_JSON)
     meta = reports["meta"]
-    game_path_file = f"prescout_{meta['team']}_{meta['opponent']}_{meta['gameDate']}.json"
+    game_day = datetime.fromisoformat(meta["gameDate"]).astimezone(ZoneInfo("America/New_York")).date()
+    game_path_file = f"prescout_{meta['team']}_{meta['opponent']}_{game_day}.json"
     game_path = GAME_JSON / game_path_file
 
 

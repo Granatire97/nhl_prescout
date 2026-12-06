@@ -1,0 +1,26 @@
+{
+    "meta": {
+        "schemaVersion": "1.0.0",
+        "team": "DET",
+        "opponent": "NJD",
+        "gameDate": "2026-12-10T00:00:00Z",
+        "homeAway": "away",
+        "dataThroughDate": "2026-12-05",
+        "generatedAt": "2026-12-06T23:19:16.974997+00:00"
+    },
+    "coach": {
+        "summary": null,
+        "specialTeams": null,
+        "faceoffs": null,
+        "playerTargets": null,
+        "goalie": null,
+        "gameState": null
+    },
+    "gm": {
+        "summary": null,
+        "players": null,
+        "rosterChanges": null,
+        "headToHead": null,
+        "standings": null
+    }
+}
