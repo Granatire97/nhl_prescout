@@ -6,10 +6,342 @@
         "gameDate": "2026-12-10T00:00:00Z",
         "homeAway": "away",
         "dataThroughDate": "2026-12-05",
-        "generatedAt": "2026-12-06T23:19:16.974997+00:00"
+        "generatedAt": "2026-12-08T23:26:52.061448+00:00"
     },
     "coach": {
-        "summary": null,
+        "summary": {
+            "record": {
+                "value": "22-8-0",
+                "sampleSize": 30,
+                "confidence": "high"
+            },
+            "lastTen": {
+                "value": "8-2-0",
+                "sampleSize": 10,
+                "confidence": "high"
+            },
+            "restDays": {
+                "value": 1,
+                "sampleSize": 30,
+                "confidence": "high"
+            },
+            "backToBack": {
+                "value": false,
+                "sampleSize": 30,
+                "confidence": "high"
+            },
+            "keys": [],
+            "videoChecks": [],
+            "forwardLines": [
+                [
+                    {
+                        "name": "Timo Meier",
+                        "position": "R",
+                        "toi": {
+                            "value": "18:01",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        },
+                        "trend": {
+                            "value": "flat",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        }
+                    },
+                    {
+                        "name": "Connor Brown",
+                        "position": "R",
+                        "toi": {
+                            "value": "18:17",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        },
+                        "trend": {
+                            "value": "flat",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        }
+                    },
+                    {
+                        "name": "Jack Hughes",
+                        "position": "C",
+                        "toi": {
+                            "value": "20:55",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        },
+                        "trend": {
+                            "value": "flat",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        }
+                    }
+                ],
+                [
+                    {
+                        "name": "Nico Hischier",
+                        "position": "C",
+                        "toi": {
+                            "value": "18:12",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        },
+                        "trend": {
+                            "value": "flat",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        }
+                    },
+                    {
+                        "name": "Arseny Gritsyuk",
+                        "position": "R",
+                        "toi": {
+                            "value": "15:16",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        },
+                        "trend": {
+                            "value": "up",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        }
+                    },
+                    {
+                        "name": "Jesper Bratt",
+                        "position": "L",
+                        "toi": {
+                            "value": "15:38",
+                            "sampleSize": 8,
+                            "confidence": "medium"
+                        },
+                        "trend": {
+                            "value": "down",
+                            "sampleSize": 8,
+                            "confidence": "medium"
+                        }
+                    }
+                ],
+                [
+                    {
+                        "name": "Evan Rodrigues",
+                        "position": "C",
+                        "toi": {
+                            "value": "16:43",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        },
+                        "trend": {
+                            "value": "flat",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        }
+                    },
+                    {
+                        "name": "Luke Evangelista",
+                        "position": "R",
+                        "toi": {
+                            "value": "16:47",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        },
+                        "trend": {
+                            "value": "flat",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        }
+                    },
+                    {
+                        "name": "Amadeus Lombardi",
+                        "position": "C",
+                        "toi": {
+                            "value": "10:11",
+                            "sampleSize": 7,
+                            "confidence": "medium"
+                        },
+                        "trend": {
+                            "value": "down",
+                            "sampleSize": 7,
+                            "confidence": "medium"
+                        }
+                    }
+                ],
+                [
+                    {
+                        "name": "Cody Glass",
+                        "position": "C",
+                        "toi": {
+                            "value": "12:34",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        },
+                        "trend": {
+                            "value": "flat",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        }
+                    },
+                    {
+                        "name": "Jesper Boqvist",
+                        "position": "C",
+                        "toi": {
+                            "value": "10:47",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        },
+                        "trend": {
+                            "value": "up",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        }
+                    },
+                    {
+                        "name": "Amadeus Lombardi",
+                        "position": "C",
+                        "toi": {
+                            "value": "10:11",
+                            "sampleSize": 7,
+                            "confidence": "medium"
+                        },
+                        "trend": {
+                            "value": "down",
+                            "sampleSize": 7,
+                            "confidence": "medium"
+                        }
+                    }
+                ]
+            ],
+            "defensePairs": [
+                [
+                    {
+                        "name": "Luke Hughes",
+                        "position": "D",
+                        "toi": {
+                            "value": "25:19",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        },
+                        "trend": {
+                            "value": "flat",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        }
+                    },
+                    {
+                        "name": "Brett Pesce",
+                        "position": "D",
+                        "toi": {
+                            "value": "21:27",
+                            "sampleSize": 9,
+                            "confidence": "medium"
+                        },
+                        "trend": {
+                            "value": "down",
+                            "sampleSize": 9,
+                            "confidence": "medium"
+                        }
+                    }
+                ],
+                [
+                    {
+                        "name": "Dougie Hamilton",
+                        "position": "D",
+                        "toi": {
+                            "value": "20:40",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        },
+                        "trend": {
+                            "value": "down",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        }
+                    },
+                    {
+                        "name": "Jonas Siegenthaler",
+                        "position": "D",
+                        "toi": {
+                            "value": "20:01",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        },
+                        "trend": {
+                            "value": "flat",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        }
+                    }
+                ],
+                [
+                    {
+                        "name": "Brenden Dillon",
+                        "position": "D",
+                        "toi": {
+                            "value": "12:58",
+                            "sampleSize": 6,
+                            "confidence": "medium"
+                        },
+                        "trend": {
+                            "value": "down",
+                            "sampleSize": 6,
+                            "confidence": "medium"
+                        }
+                    },
+                    {
+                        "name": "Declan Chisholm",
+                        "position": "D",
+                        "toi": {
+                            "value": "14:06",
+                            "sampleSize": 9,
+                            "confidence": "medium"
+                        },
+                        "trend": {
+                            "value": "flat",
+                            "sampleSize": 9,
+                            "confidence": "medium"
+                        }
+                    }
+                ]
+            ],
+            "goalie": {
+                "name": "Jake Allen",
+                "savePct": {
+                    "value": ".875",
+                    "sampleSize": 345,
+                    "confidence": "high"
+                },
+                "lastTenSavePct": {
+                    "value": ".869",
+                    "sampleSize": 268,
+                    "confidence": "medium"
+                },
+                "startConfidence": {
+                    "value": "Uncertain",
+                    "sampleSize": 12,
+                    "confidence": "high",
+                    "isEstimate": true
+                }
+            },
+            "powerPlay": {
+                "value": "21.7%",
+                "sampleSize": 30,
+                "confidence": "high"
+            },
+            "powerPlayRank": {
+                "value": "18th",
+                "sampleSize": 32,
+                "confidence": "high"
+            },
+            "penaltyKill": {
+                "value": "71.0%",
+                "sampleSize": 30,
+                "confidence": "high"
+            },
+            "penaltyKillRank": {
+                "value": "29th",
+                "sampleSize": 32,
+                "confidence": "high"
+            }
+        },
         "specialTeams": null,
         "faceoffs": null,
         "playerTargets": null,
