@@ -22,6 +22,14 @@ def confidence_builder(games: int) -> str:
         return 'medium'
     else:
         return 'low'
+
+def confidence_builder_goalie(shots: int) -> str:
+    if shots >= 300:
+        return 'high'
+    elif shots >= 100:
+        return 'medium'
+    else:
+        return 'low'
     
 def ordinal(n: int) -> str: 
     if n is None: 
@@ -58,6 +66,11 @@ def pick_lines(groups: dict, unit_type: str, how_many: int, max_shared: int) -> 
             accepted.append(candidate)
         rank += 1
     return accepted
+
+def calc_sv_pct(shots, goals):
+    if not shots:
+        return "n/a"  # or 0.0, depending on what stat_builder expects
+    return f"{round((shots - goals) / shots, 3):.3f}".lstrip("0")
 
 
 def build_meta(con: duckdb.DuckDBPyConnection, team_abbrev: str) -> dict:
@@ -121,7 +134,230 @@ def coach_gameState(con: duckdb.DuckDBPyConnection, meta: dict[str, Any]) -> Any
     return None
 
 def coach_goalie(con: duckdb.DuckDBPyConnection, meta: dict[str, Any]) -> Any:
-    return None
+    goalie_results = con.execute(
+        """
+        WITH last_game AS (
+            SELECT 
+                *,
+                LAG(decision) OVER (PARTITION BY season, game_type, team_abbrev ORDER BY game_date, game_id, team_abbrev) AS last_decision
+            FROM warehouse.fct_team_games
+            WHERE game_type = 2
+        ),
+        next_game_info AS (
+            SELECT
+                lg.season,
+                lg.game_id,
+                lg.team_abbrev,
+                lg.opponent,
+            FROM last_game lg
+            WHERE team_abbrev = ?
+                AND lg.decision IS NULL 
+                AND lg.last_decision IS NOT NULL
+                AND lg.game_date >= current_date
+        ),
+        next_game_details AS (
+            SELECT 
+                t.team_abbrev AS team_abbrev,
+                t.rest_days AS restDays,
+                t.is_back_to_back AS backToBack,
+                g.season AS season
+            FROM last_game t
+            JOIN next_game_info g
+                ON g.game_id = t.game_id 
+                AND g.opponent = t.team_abbrev
+        ),
+        last_game_played AS (
+            SELECT
+                g.game_id,
+                d.team_abbrev,
+                d.season,
+                d.backToBack,
+            FROM next_game_details d
+            JOIN warehouse.fct_team_games g
+                ON d.season = g.season
+                AND d.team_abbrev = g.team_abbrev
+            WHERE g.decision IS NOT NULL
+            QUALIFY ROW_NUMBER() OVER (ORDER BY g.game_date DESC) = 1
+        ),
+        starter AS (
+            SELECT
+                l.season,
+                g.player_id
+            FROM last_game_played l
+            JOIN warehouse.fct_goalie_games g
+                ON l.game_id = g.game_id
+                AND l.team_abbrev = g.team_abbrev
+            WHERE g.is_starter
+        ),
+        player_info AS (
+            SELECT 
+                g.player_id,
+                s.season,
+                SUM(g.shots_against_under20) AS shots_against_under20, 
+                SUM(g.shots_against_20to40) AS shots_against_20to40, 
+                SUM(g.shots_against_40plus) AS shots_against_40plus, 
+                SUM(g.goals_against_under20) AS goals_against_under20, 
+                SUM(g.goals_against_20to40) AS goals_against_20to40,
+                SUM(g.goals_against_40plus) AS goals_against_40plus,
+                SUM(g.shots_against_tip_ins) AS shots_against_tip_ins,
+                SUM(g.goals_against_tip_ins) AS goals_against_tip_ins,
+                SUM(g.shots_against_deflected) AS shots_against_deflected,
+                SUM(g.goals_against_deflected) AS goals_against_deflected,
+                SUM(g.shots_against_backhand) AS shots_against_backhand,
+                SUM(g.goals_against_backhand) AS goals_against_backhand,
+                SUM(g.shots_against_slap) AS shots_against_slap,
+                SUM(g.goals_against_slap) AS goals_against_slap,
+                SUM(g.shots_against_wrist) AS shots_against_wrist,
+                SUM(g.goals_against_wrist) AS goals_against_wrist,
+                SUM(g.shots_against_snap) AS shots_against_snap,
+                SUM(g.goals_against_snap) AS goals_against_snap,
+                SUM(g.shots_against_other) AS shots_against_other,
+                SUM(g.goals_against_other) AS goals_against_other
+            FROM starter s
+            JOIN warehouse.fct_goalie_games g 
+                ON s.player_id = g.player_id
+                AND g.season = s.season
+            GROUP BY ALL
+        ),
+        player_name AS (
+            SELECT 
+                i.*,
+                n.player_name,
+            FROM player_info i
+            LEFT JOIN warehouse.dim_players n
+            ON i.player_id = n.player_id
+            AND i.season = n.season
+        )
+        SELECT *
+        FROM player_name
+        """, [meta["team"]]
+    )
+    goalie_result_row = goalie_results.fetchone()
+
+    if not goalie_result_row:
+        raise ValueError(f"No upcoming game record found for team: {meta['team']}")
+
+    goalie_result_columns = [desc[0] for desc in goalie_results.description]
+    goalie_results_record = dict(zip(goalie_result_columns, goalie_result_row))
+
+    per_game_results = con.execute(
+        """
+        WITH last_game AS (
+            SELECT 
+                *,
+                LAG(decision) OVER (PARTITION BY season, game_type, team_abbrev ORDER BY game_date, game_id, team_abbrev) AS last_decision
+            FROM warehouse.fct_team_games
+            WHERE game_type = 2
+        ),
+        next_game_info AS (
+            SELECT
+                lg.season,
+                lg.game_id,
+                lg.team_abbrev,
+                lg.opponent,
+            FROM last_game lg
+            WHERE team_abbrev = ?
+                AND lg.decision IS NULL 
+                AND lg.last_decision IS NOT NULL
+                AND lg.game_date >= current_date
+        ),
+        next_game_details AS (
+            SELECT 
+                t.team_abbrev AS team_abbrev,
+                t.rest_days AS restDays,
+                t.is_back_to_back AS backToBack,
+                g.season AS season
+            FROM last_game t
+            JOIN next_game_info g
+                ON g.game_id = t.game_id 
+                AND g.opponent = t.team_abbrev
+        ),
+        last_game_played AS (
+            SELECT
+                g.game_id,
+                d.team_abbrev,
+                d.season,
+                d.backToBack,
+            FROM next_game_details d
+            JOIN warehouse.fct_team_games g
+                ON d.season = g.season
+                AND d.team_abbrev = g.team_abbrev
+            WHERE g.decision IS NOT NULL
+            QUALIFY ROW_NUMBER() OVER (ORDER BY g.game_date DESC) = 1
+        ),
+        starter AS (
+            SELECT
+                l.season,
+                g.player_id
+            FROM last_game_played l
+            JOIN warehouse.fct_goalie_games g
+                ON l.game_id = g.game_id
+                AND l.team_abbrev = g.team_abbrev
+            WHERE g.is_starter
+        ),
+        last_ten AS (
+            SELECT
+                b.team_abbrev,
+                b.player_id AS player_id,
+                b.shots_against,
+                b.goals_against,
+                b.game_date
+            FROM starter a 
+            JOIN warehouse.fct_goalie_games b 
+                ON a.player_id = b.player_id
+                AND a.season = b.season
+            WHERE b.player_id IS NOT NULL 
+            QUALIFY ROW_NUMBER() OVER (
+                PARTITION BY b.player_id 
+                ORDER BY b.game_date DESC
+            ) <= 10
+        )
+        SELECT 
+            game_date,
+            ROUND((shots_against - goals_against) / NULLIF(shots_against, 0), 3) AS per_game_save_percentage
+        FROM last_ten
+        ORDER BY game_date
+        """, [meta["team"]]
+    )
+
+    per_game_results_cols = [desc[0] for desc in per_game_results.description]
+
+    per_game_rows = [dict(zip(per_game_results_cols, row)) for row in per_game_results.fetchall()]
+
+    if not per_game_rows:
+        raise ValueError(f"No recent goalie games found for team: {meta['opponent']}")
+
+    game_stats = []
+    for row in per_game_rows:
+        if row["per_game_save_percentage"] is None: continue
+        point = {
+            "label": row["game_date"].strftime("%b %-d"),
+            "value": float(row["per_game_save_percentage"]),
+        }
+        game_stats.append(point)
+
+    goalie = {}
+    goalie["name"] = goalie_results_record["player_name"]
+    goalie["zones"] = [ 
+                        {"label": "High Danger", "x": 50, "y": 50, "stat": stat_builder(calc_sv_pct(goalie_results_record["shots_against_under20"], goalie_results_record["goals_against_under20"]), goalie_results_record["shots_against_under20"], confidence_builder_goalie(goalie_results_record["shots_against_under20"]))},
+                        {"label": "Mid", "x": 28, "y": 28, "stat": stat_builder(calc_sv_pct(goalie_results_record["shots_against_20to40"], goalie_results_record["goals_against_20to40"]), goalie_results_record["shots_against_20to40"], confidence_builder_goalie(goalie_results_record["shots_against_20to40"]))},
+                        {"label": "Long", "x": 72, "y": 28, "stat": stat_builder(calc_sv_pct(goalie_results_record["shots_against_40plus"], goalie_results_record["goals_against_40plus"]), goalie_results_record["shots_against_40plus"], confidence_builder_goalie(goalie_results_record["shots_against_40plus"]))}
+                    ]
+    goalie["lastTen"] = game_stats
+    goalie["shotTypes"] =   [
+
+                            {"type": "Wrist", "stat": stat_builder(calc_sv_pct(goalie_results_record["shots_against_wrist"], goalie_results_record["goals_against_wrist"]), goalie_results_record["shots_against_wrist"],confidence_builder_goalie(goalie_results_record["shots_against_wrist"]))},
+                            {"type": "Slap", "stat": stat_builder(calc_sv_pct(goalie_results_record["shots_against_slap"], goalie_results_record["goals_against_slap"]), goalie_results_record["shots_against_slap"],confidence_builder_goalie(goalie_results_record["shots_against_slap"]))},
+                            {"type": "Snap", "stat": stat_builder(calc_sv_pct(goalie_results_record["shots_against_snap"], goalie_results_record["goals_against_snap"]), goalie_results_record["shots_against_snap"],confidence_builder_goalie(goalie_results_record["shots_against_snap"]))},
+                            {"type": "Tip", "stat": stat_builder(calc_sv_pct(goalie_results_record["shots_against_tip_ins"], goalie_results_record["goals_against_tip_ins"]), goalie_results_record["shots_against_tip_ins"],confidence_builder_goalie(goalie_results_record["shots_against_tip_ins"]))},
+                            {"type": "Deflected", "stat": stat_builder(calc_sv_pct(goalie_results_record["shots_against_deflected"], goalie_results_record["goals_against_deflected"]), goalie_results_record["shots_against_deflected"],confidence_builder_goalie(goalie_results_record["shots_against_deflected"]))},
+                            {"type": "Backhand", "stat": stat_builder(calc_sv_pct(goalie_results_record["shots_against_backhand"], goalie_results_record["goals_against_backhand"]), goalie_results_record["shots_against_backhand"],confidence_builder_goalie(goalie_results_record["shots_against_backhand"]))},
+                            {"type": "Other", "stat": stat_builder(calc_sv_pct(goalie_results_record["shots_against_other"], goalie_results_record["goals_against_other"]), goalie_results_record["shots_against_other"],confidence_builder_goalie(goalie_results_record["shots_against_other"]))}
+
+                            ]
+    goalie["videoChecks"] = []
+
+    return goalie
 
 def coach_playerTargets(con: duckdb.DuckDBPyConnection, meta: dict[str, Any]) -> Any:
     return None
@@ -563,9 +799,9 @@ def coach_summary(con: duckdb.DuckDBPyConnection, meta: dict[str, Any]) -> Any:
     summary["forwardLines"] = forward_lines
     summary["defensePairs"] = defense_pairs
     summary["goalie"] = {"name":goalies_record["player_name"], 
-                         "savePct":stat_builder(f"{goalies_record["save_percentage"]:.3f}".lstrip("0"), goalies_record["full_season_sample_size"], confidence_builder(goalies_record["full_season_sample_size"])),
+                         "savePct":stat_builder(f"{goalies_record["save_percentage"]:.3f}".lstrip("0"), goalies_record["full_season_sample_size"], goalies_record["confidence"]),
                          "lastTenSavePct": stat_builder(f"{goalies_record["last_10_save_percentage"]:.3f}".lstrip("0"), goalies_record["last_10_sample_size"], goalies_record["last_10_confidence"]),
-                         "startConfidence": stat_builder(goalies_record["startConfidence"], goalies_record["count_of_starts"], goalies_record["confidence"], isEstimate=True)
+                         "startConfidence": stat_builder(goalies_record["startConfidence"], goalies_record["count_of_starts"], confidence_builder(goalies_record["count_of_starts"]), isEstimate=True)
                         }
     summary["powerPlay"] = stat_builder(f"{pp_pk_record["pp_percentage"]:.1f}%", results_record["sample_size"], confidence_builder(results_record["sample_size"]))
     summary["powerPlayRank"] = stat_builder(ordinal(pp_pk_record["pp_rank"]), 32, "high")

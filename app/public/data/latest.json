@@ -6,7 +6,7 @@
         "gameDate": "2026-12-10T00:00:00Z",
         "homeAway": "away",
         "dataThroughDate": "2026-12-05",
-        "generatedAt": "2026-12-08T23:26:52.061448+00:00"
+        "generatedAt": "2026-12-09T01:07:01.945012+00:00"
     },
     "coach": {
         "summary": {
@@ -79,17 +79,17 @@
                 ],
                 [
                     {
-                        "name": "Nico Hischier",
-                        "position": "C",
+                        "name": "Jesper Bratt",
+                        "position": "L",
                         "toi": {
-                            "value": "18:12",
-                            "sampleSize": 10,
-                            "confidence": "high"
+                            "value": "15:38",
+                            "sampleSize": 8,
+                            "confidence": "medium"
                         },
                         "trend": {
-                            "value": "flat",
-                            "sampleSize": 10,
-                            "confidence": "high"
+                            "value": "down",
+                            "sampleSize": 8,
+                            "confidence": "medium"
                         }
                     },
                     {
@@ -107,26 +107,10 @@
                         }
                     },
                     {
-                        "name": "Jesper Bratt",
-                        "position": "L",
-                        "toi": {
-                            "value": "15:38",
-                            "sampleSize": 8,
-                            "confidence": "medium"
-                        },
-                        "trend": {
-                            "value": "down",
-                            "sampleSize": 8,
-                            "confidence": "medium"
-                        }
-                    }
-                ],
-                [
-                    {
-                        "name": "Evan Rodrigues",
+                        "name": "Nico Hischier",
                         "position": "C",
                         "toi": {
-                            "value": "16:43",
+                            "value": "18:12",
                             "sampleSize": 10,
                             "confidence": "high"
                         },
@@ -135,7 +119,9 @@
                             "sampleSize": 10,
                             "confidence": "high"
                         }
-                    },
+                    }
+                ],
+                [
                     {
                         "name": "Luke Evangelista",
                         "position": "R",
@@ -163,14 +149,12 @@
                             "sampleSize": 7,
                             "confidence": "medium"
                         }
-                    }
-                ],
-                [
+                    },
                     {
-                        "name": "Cody Glass",
+                        "name": "Evan Rodrigues",
                         "position": "C",
                         "toi": {
-                            "value": "12:34",
+                            "value": "16:43",
                             "sampleSize": 10,
                             "confidence": "high"
                         },
@@ -179,7 +163,9 @@
                             "sampleSize": 10,
                             "confidence": "high"
                         }
-                    },
+                    }
+                ],
+                [
                     {
                         "name": "Jesper Boqvist",
                         "position": "C",
@@ -207,16 +193,12 @@
                             "sampleSize": 7,
                             "confidence": "medium"
                         }
-                    }
-                ]
-            ],
-            "defensePairs": [
-                [
+                    },
                     {
-                        "name": "Luke Hughes",
-                        "position": "D",
+                        "name": "Cody Glass",
+                        "position": "C",
                         "toi": {
-                            "value": "25:19",
+                            "value": "12:34",
                             "sampleSize": 10,
                             "confidence": "high"
                         },
@@ -225,7 +207,11 @@
                             "sampleSize": 10,
                             "confidence": "high"
                         }
-                    },
+                    }
+                ]
+            ],
+            "defensePairs": [
+                [
                     {
                         "name": "Brett Pesce",
                         "position": "D",
@@ -239,23 +225,23 @@
                             "sampleSize": 9,
                             "confidence": "medium"
                         }
-                    }
-                ],
-                [
+                    },
                     {
-                        "name": "Dougie Hamilton",
+                        "name": "Luke Hughes",
                         "position": "D",
                         "toi": {
-                            "value": "20:40",
+                            "value": "25:19",
                             "sampleSize": 10,
                             "confidence": "high"
                         },
                         "trend": {
-                            "value": "down",
+                            "value": "flat",
                             "sampleSize": 10,
                             "confidence": "high"
                         }
-                    },
+                    }
+                ],
+                [
                     {
                         "name": "Jonas Siegenthaler",
                         "position": "D",
@@ -266,6 +252,20 @@
                         },
                         "trend": {
                             "value": "flat",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        }
+                    },
+                    {
+                        "name": "Dougie Hamilton",
+                        "position": "D",
+                        "toi": {
+                            "value": "20:40",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        },
+                        "trend": {
+                            "value": "down",
                             "sampleSize": 10,
                             "confidence": "high"
                         }
@@ -345,7 +345,142 @@
         "specialTeams": null,
         "faceoffs": null,
         "playerTargets": null,
-        "goalie": null,
+        "goalie": {
+            "name": "Jake Allen",
+            "zones": [
+                {
+                    "label": "High Danger",
+                    "x": 50,
+                    "y": 50,
+                    "stat": {
+                        "value": ".786",
+                        "sampleSize": 103,
+                        "confidence": "medium"
+                    }
+                },
+                {
+                    "label": "Mid",
+                    "x": 28,
+                    "y": 28,
+                    "stat": {
+                        "value": ".845",
+                        "sampleSize": 97,
+                        "confidence": "low"
+                    }
+                },
+                {
+                    "label": "Long",
+                    "x": 72,
+                    "y": 28,
+                    "stat": {
+                        "value": ".959",
+                        "sampleSize": 145,
+                        "confidence": "medium"
+                    }
+                }
+            ],
+            "lastTen": [
+                {
+                    "label": "Oct 13",
+                    "value": 0.852
+                },
+                {
+                    "label": "Oct 17",
+                    "value": 0.84
+                },
+                {
+                    "label": "Oct 20",
+                    "value": 0.912
+                },
+                {
+                    "label": "Oct 24",
+                    "value": 0.923
+                },
+                {
+                    "label": "Oct 28",
+                    "value": 0.889
+                },
+                {
+                    "label": "Nov 7",
+                    "value": 0.826
+                },
+                {
+                    "label": "Nov 10",
+                    "value": 0.875
+                },
+                {
+                    "label": "Nov 21",
+                    "value": 0.75
+                },
+                {
+                    "label": "Nov 27",
+                    "value": 0.897
+                },
+                {
+                    "label": "Dec 5",
+                    "value": 0.875
+                }
+            ],
+            "shotTypes": [
+                {
+                    "type": "Wrist",
+                    "stat": {
+                        "value": ".894",
+                        "sampleSize": 179,
+                        "confidence": "medium"
+                    }
+                },
+                {
+                    "type": "Slap",
+                    "stat": {
+                        "value": ".939",
+                        "sampleSize": 33,
+                        "confidence": "low"
+                    }
+                },
+                {
+                    "type": "Snap",
+                    "stat": {
+                        "value": ".813",
+                        "sampleSize": 75,
+                        "confidence": "low"
+                    }
+                },
+                {
+                    "type": "Tip",
+                    "stat": {
+                        "value": ".812",
+                        "sampleSize": 16,
+                        "confidence": "low"
+                    }
+                },
+                {
+                    "type": "Deflected",
+                    "stat": {
+                        "value": ".875",
+                        "sampleSize": 8,
+                        "confidence": "low"
+                    }
+                },
+                {
+                    "type": "Backhand",
+                    "stat": {
+                        "value": ".903",
+                        "sampleSize": 31,
+                        "confidence": "low"
+                    }
+                },
+                {
+                    "type": "Other",
+                    "stat": {
+                        "value": ".667",
+                        "sampleSize": 3,
+                        "confidence": "low"
+                    }
+                }
+            ],
+            "videoChecks": []
+        },
         "gameState": null
     },
     "gm": {
