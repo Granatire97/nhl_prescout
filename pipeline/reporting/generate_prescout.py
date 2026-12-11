@@ -6,6 +6,7 @@ from datetime import UTC, datetime, timezone
 from pipeline.endpoints import DB_PATH, SCHEMA_PATH, REPORT_JSON, GAME_JSON
 from jsonschema import Draft7Validator
 from zoneinfo import ZoneInfo
+import argparse
 
 def stat_builder(value: Any, sampleSize: int, confidence: str, isEstimate: bool = False) -> dict:
     if isEstimate == False: 
@@ -27,6 +28,14 @@ def confidence_builder_goalie(shots: int) -> str:
     if shots >= 300:
         return 'high'
     elif shots >= 100:
+        return 'medium'
+    else:
+        return 'low'
+
+def confidence_builder_shot_rates(minutes: int) -> str:
+    if minutes >= 300:
+        return 'high'
+    elif minutes >= 100:
         return 'medium'
     else:
         return 'low'
@@ -80,8 +89,7 @@ def build_meta(con: duckdb.DuckDBPyConnection, team_abbrev: str) -> dict:
                     SELECT 
                         *,
                         LAG(game_date) OVER (PARTITION BY season, game_type, team_abbrev ORDER BY game_date, game_id, team_abbrev) AS last_game,
-                        LAG(decision) OVER (PARTITION BY season, game_type, team_abbrev ORDER BY game_date, game_id, team_abbrev) AS last_decision,
-                        LAG(game_date) OVER (PARTITION BY season, game_type, team_abbrev ORDER BY game_date, game_id, team_abbrev) AS data_through
+                        LAG(decision) OVER (PARTITION BY season, game_type, team_abbrev ORDER BY game_date, game_id, team_abbrev) AS last_decision
                     FROM warehouse.fct_team_games
                     WHERE game_type = 2
                 )
@@ -96,8 +104,7 @@ def build_meta(con: duckdb.DuckDBPyConnection, team_abbrev: str) -> dict:
                         ELSE 'away'
                     END AS homeAway,
                     strftime(lg.last_game, '%Y-%m-%d') AS last_game,
-                    lg.last_decision,
-                    strftime(lg.data_through, '%Y-%m-%d') AS data_through
+                    lg.last_decision
                 FROM last_game lg
                 JOIN staging.stg_schedule s
                 ON lg.game_id = s.game_id
@@ -112,16 +119,33 @@ def build_meta(con: duckdb.DuckDBPyConnection, team_abbrev: str) -> dict:
 
         if not row:
             raise ValueError(f"No upcoming game record found for team: {team_abbrev}")
-
+        
         columns = [desc[0] for desc in result.description]
         meta = dict(zip(columns, row))
+
+        data_through = con.execute(
+            """
+            SELECT 
+                strftime(max(game_date), '%Y-%m-%d') AS data_through
+            FROM warehouse.fct_team_games 
+            WHERE decision IS NOT NULL AND game_type = 2
+            """
+        )
+        data_through_row = data_through.fetchone()
+
+        if not data_through_row:
+            raise ValueError(f"No team games found")
+
+        data_through_columns = [desc[0] for desc in data_through.description]
+        dataThrough = dict(zip(data_through_columns, data_through_row))
+
         result = {}
         result["schemaVersion"] = "1.0.0"
         result['team'] = team_abbrev.upper()
         result['opponent'] = meta['opponent']
         result['gameDate'] = meta['start_time_utc']
         result['homeAway'] = meta['homeAway']
-        result['dataThroughDate'] = meta['data_through']
+        result['dataThroughDate'] = dataThrough['data_through']
         result["generatedAt"] = datetime.now(timezone.utc).isoformat()
 
         return result
@@ -131,7 +155,202 @@ def coach_faceoffs(con: duckdb.DuckDBPyConnection, meta: dict[str, Any]) -> Any:
     return None
 
 def coach_gameState(con: duckdb.DuckDBPyConnection, meta: dict[str, Any]) -> Any:
-    return None
+    shot_rates = con.execute(
+    """
+    WITH last_game AS (
+        SELECT 
+            *,
+            LAG(decision) OVER (PARTITION BY season, game_type, team_abbrev ORDER BY game_date, game_id, team_abbrev) AS last_decision
+        FROM warehouse.fct_team_games
+        WHERE game_type = 2
+    ),
+    next_game_info AS (
+        SELECT
+            lg.season,
+            lg.game_id,
+            lg.team_abbrev,
+            lg.opponent,
+        FROM last_game lg
+        WHERE team_abbrev = ?
+            AND lg.decision IS NULL 
+            AND lg.last_decision IS NOT NULL
+            AND lg.game_date >= current_date
+    ),
+    next_game_details AS (
+        SELECT 
+            t.team_abbrev AS team_abbrev,
+            t.rest_days AS restDays,
+            t.is_back_to_back AS backToBack,
+            g.season AS season
+        FROM last_game t
+        JOIN next_game_info g
+            ON g.game_id = t.game_id 
+            AND g.opponent = t.team_abbrev
+    ),
+    team_events AS (
+        SELECT 
+            d.team_abbrev,
+            e.*
+        FROM next_game_details d 
+        JOIN warehouse.fct_team_games t 
+            ON d.team_abbrev = t.team_abbrev
+            AND t.season = d.season
+            AND t.game_type = 2
+        JOIN warehouse.fct_events e 
+            ON e.game_id = t.game_id
+        WHERE e.period_type <> 'SO'
+    ),
+    game_scores AS (
+        SELECT
+            t.*,
+            SUM(CASE WHEN t.event_team_abbrev = t.home_team_abbrev AND t.type_desc_key = 'goal' THEN 1 ELSE 0 END) OVER (
+            PARTITION BY t.game_id
+            ORDER BY t.sort_order
+            ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING
+            ) AS home_score,
+            SUM(CASE WHEN t.event_team_abbrev = t.away_team_abbrev AND t.type_desc_key = 'goal' THEN 1 ELSE 0 END) OVER (
+            PARTITION BY t.game_id
+            ORDER BY t.sort_order
+            ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING
+            ) AS away_score
+        FROM team_events t
+    ),
+    duration AS (
+        SELECT 
+            *,
+            coalesce(LEAD(event_game_seconds) OVER (PARTITION BY game_id ORDER BY sort_order) - event_game_seconds, 0) AS duration
+        FROM game_scores
+    ),
+    score_state AS (
+        SELECT 
+            *,
+            CASE 
+                WHEN home_score = away_score THEN 'Tied' 
+                WHEN team_abbrev = home_team_abbrev AND home_score < away_score THEN 'Trailing'
+                WHEN team_abbrev = home_team_abbrev AND home_score > away_score THEN 'Leading'
+                WHEN team_abbrev = away_team_abbrev AND home_score < away_score THEN 'Leading'
+                WHEN team_abbrev = away_team_abbrev AND home_score > away_score THEN 'Trailing'
+            END AS state
+        FROM duration 
+    ),
+    calcs AS (
+        SELECT 
+            e.state,
+            COUNT(*) FILTER (WHERE (e.event_team_abbrev = e.team_abbrev AND (e.type_desc_key = 'shot-on-goal' OR e.type_desc_key = 'missed-shot' OR e.type_desc_key = 'blocked-shot' OR e.type_desc_key = 'goal'))) AS corsi_for,
+            COUNT(*) FILTER (WHERE (e.event_team_abbrev <> e.team_abbrev AND (e.type_desc_key = 'shot-on-goal' OR e.type_desc_key = 'missed-shot' OR e.type_desc_key = 'blocked-shot' OR e.type_desc_key = 'goal'))) AS corsi_against,
+            SUM(e.duration)::BIGINT AS seconds
+        FROM score_state e
+        WHERE skater_state = '5v5'
+        GROUP BY state
+    )
+    SELECT 
+        state,
+        (seconds / 60)::INTEGER AS minutes, 
+        corsi_for, 
+        corsi_against,
+        ROUND((corsi_for * 3600) / seconds, 1) AS for_per_60,
+        ROUND((corsi_against * 3600) / seconds, 1) AS against_per_60
+    FROM calcs
+    ORDER BY CASE state WHEN 'Leading' THEN 1 WHEN 'Tied' THEN 2 ELSE 3 END
+    """, [meta["team"]]
+    )
+
+    shot_rates_cols = [desc[0] for desc in shot_rates.description]
+    shot_rates_rows = [dict(zip(shot_rates_cols, row)) for row in shot_rates.fetchall()]
+
+    if not shot_rates_rows:
+        raise ValueError(f"No shot rate data found for team: {meta['opponent']}")
+
+    shot_rates_stats = []
+    for row in shot_rates_rows:
+        if row["minutes"] is None: continue
+        state = {
+            "state": row["state"],
+            "for": stat_builder(row["for_per_60"], row["minutes"], confidence_builder_shot_rates(row["minutes"])),
+            "against": stat_builder(row["against_per_60"], row["minutes"], confidence_builder_shot_rates(row["minutes"])),
+        }
+        shot_rates_stats.append(state)
+
+    goals_per_period = con.execute(
+        """
+        WITH last_game AS (
+        SELECT 
+            *,
+            LAG(decision) OVER (PARTITION BY season, game_type, team_abbrev ORDER BY game_date, game_id, team_abbrev) AS last_decision
+        FROM warehouse.fct_team_games
+        WHERE game_type = 2
+        ),
+        next_game_info AS (
+            SELECT
+                lg.season,
+                lg.game_id,
+                lg.team_abbrev,
+                lg.opponent,
+            FROM last_game lg
+            WHERE team_abbrev = ?
+                AND lg.decision IS NULL 
+                AND lg.last_decision IS NOT NULL
+                AND lg.game_date >= current_date
+        ),
+        next_game_details AS (
+            SELECT 
+                t.team_abbrev AS team_abbrev,
+                t.rest_days AS restDays,
+                t.is_back_to_back AS backToBack,
+                g.season AS season
+            FROM last_game t
+            JOIN next_game_info g
+                ON g.game_id = t.game_id 
+                AND g.opponent = t.team_abbrev
+        ),
+        team_events AS (
+            SELECT 
+                d.team_abbrev,
+                e.*
+            FROM next_game_details d 
+            JOIN warehouse.fct_team_games t 
+                ON d.team_abbrev = t.team_abbrev
+                AND t.season = d.season
+                AND t.game_type = 2
+            JOIN warehouse.fct_events e 
+                ON e.game_id = t.game_id
+            WHERE e.period_type <> 'SO'
+        )
+        SELECT 
+            period, 
+            COUNT(*) FILTER (WHERE event_team_abbrev = team_abbrev AND type_desc_key = 'goal') AS goals_for,
+            COUNT(*) FILTER (WHERE event_team_abbrev <> team_abbrev AND type_desc_key = 'goal') AS goals_against,
+            COUNT(DISTINCT game_id) AS games_played
+        FROM team_events
+        WHERE period <= 3
+        GROUP BY period 
+        ORDER BY period 
+        """, [meta["team"]]
+    )
+
+    goals_per_period_cols = [desc[0] for desc in goals_per_period.description]
+    goals_per_period_rows = [dict(zip(goals_per_period_cols, row)) for row in goals_per_period.fetchall()]
+
+    if not goals_per_period_rows:
+        raise ValueError(f"No goals by period data found for team: {meta['opponent']}")
+
+    goals_per_period_stats = []
+    for row in goals_per_period_rows:
+        if row["period"] is None: continue
+        period = {
+            "period": ordinal(row["period"]),
+            "for": stat_builder(row["goals_for"], row["games_played"], confidence_builder(row["games_played"])),
+            "against": stat_builder(row["goals_against"], row["games_played"], confidence_builder(row["games_played"])),
+        }
+        goals_per_period_stats.append(period)
+
+    gameState = {}
+    gameState["shotRates"] = shot_rates_stats
+    gameState["goalsByPeriod"] = goals_per_period_stats
+    gameState["emptyNetPull"] = stat_builder("n/a", 0, "low")
+    gameState["leagueEmptyNetPull"] = stat_builder("n/a", 0, "low")
+    gameState["videoChecks"] = []
+    return gameState
 
 def coach_goalie(con: duckdb.DuckDBPyConnection, meta: dict[str, Any]) -> Any:
     goalie_results = con.execute(
@@ -363,7 +582,322 @@ def coach_playerTargets(con: duckdb.DuckDBPyConnection, meta: dict[str, Any]) ->
     return None
 
 def coach_specialTeams(con: duckdb.DuckDBPyConnection, meta: dict[str, Any]) -> Any:
-    return None
+    pp_units = con.execute (
+        """
+        WITH last_game AS (
+            SELECT 
+                *,
+                LAG(decision) OVER (PARTITION BY season, game_type, team_abbrev ORDER BY game_date, game_id, team_abbrev) AS last_decision
+            FROM warehouse.fct_team_games
+            WHERE game_type = 2
+        ),
+        next_game_info AS (
+            SELECT
+                lg.season,
+                lg.game_id,
+                lg.team_abbrev,
+                lg.opponent,
+            FROM last_game lg
+            WHERE team_abbrev = ?
+                AND lg.decision IS NULL 
+                AND lg.last_decision IS NOT NULL
+                AND lg.game_date >= current_date
+        ),
+        next_game_details AS (
+            SELECT 
+                t.team_abbrev AS team_abbrev,
+                t.rest_days AS restDays,
+                t.is_back_to_back AS backToBack,
+                g.season AS season
+            FROM last_game t
+            JOIN next_game_info g
+                ON g.game_id = t.game_id 
+                AND g.opponent = t.team_abbrev
+        ),
+        last_10_game_played AS (
+            SELECT
+                g.game_id,
+                d.team_abbrev,
+                d.season,
+                d.backToBack,
+            FROM next_game_details d
+            JOIN warehouse.fct_team_games g
+                ON d.season = g.season
+                AND d.team_abbrev = g.team_abbrev
+            WHERE g.decision IS NOT NULL
+            QUALIFY ROW_NUMBER() OVER (ORDER BY g.game_date DESC) <= 10
+        ),
+        group_units AS (
+            SELECT 
+                u.season,
+                u.unit_type,
+                u.unit_players,
+                SUM(u.toi_seconds) AS total_toi
+            FROM warehouse.fct_unit_games u
+            JOIN last_10_game_played g
+                ON u.game_id = g.game_id
+                AND u.team_abbrev = g.team_abbrev
+                AND u.season = g.season
+            WHERE u.unit_type IN ('PP')
+            GROUP BY u.unit_type, u.unit_players, u.season
+        ),
+        ranked_units AS (
+            SELECT
+                u.season,
+                u.unit_type,
+                u.unit_players,
+                u.totaL_toi,
+                ROW_NUMBER() OVER (PARTITION BY u.unit_type ORDER BY u.total_toi DESC) AS line_rank
+            FROM group_units u
+        ),
+        top_units AS (
+            SELECT
+                *,
+            FROM ranked_units
+            WHERE (unit_type = 'PP' AND line_rank <= 6)
+        ),
+        player_unnest AS (
+            SELECT
+                t.*,
+                unnest(t.unit_players) AS player_id
+            FROM top_units t
+        ),
+        line_info AS (
+            SELECT 
+                u.unit_type,
+                u.line_rank,
+                p.player_name
+            FROM player_unnest u
+            JOIN warehouse.dim_players p
+                ON u.player_id = p.player_id
+                AND u.season = p.season
+        )
+        SELECT *
+        FROM line_info
+        ORDER BY line_rank
+        """, [meta["team"]]
+    )
+    pp_units_cols = [desc[0] for desc in pp_units.description]
+
+    pp_units_rows = [dict(zip(pp_units_cols, row)) for row in pp_units.fetchall()]
+
+    if not pp_units_rows:
+        raise ValueError(f"No PP unit info found for team: {meta['opponent']}")
+
+    groups = {}
+    for row in pp_units_rows:
+        player = {
+            "name": row["player_name"]
+        }
+        key = (row["unit_type"], row["line_rank"])
+        groups.setdefault(key, []).append(player)
+
+    powerPlayUnits = pick_lines(groups, "PP", 2, 3)
+
+    shot_map = con.execute(
+        """
+        WITH last_game AS (
+            SELECT 
+                *,
+                LAG(decision) OVER (PARTITION BY season, game_type, team_abbrev ORDER BY game_date, game_id, team_abbrev) AS last_decision
+            FROM warehouse.fct_team_games
+            WHERE game_type = 2
+        ),
+        next_game_info AS (
+            SELECT
+                lg.season,
+                lg.game_id,
+                lg.team_abbrev,
+                lg.opponent,
+            FROM last_game lg
+            WHERE team_abbrev = ?
+                AND lg.decision IS NULL 
+                AND lg.last_decision IS NOT NULL
+                AND lg.game_date >= current_date
+        ),
+        next_game_details AS (
+            SELECT 
+                t.team_abbrev AS team_abbrev,
+                t.rest_days AS restDays,
+                t.is_back_to_back AS backToBack,
+                g.season AS season
+            FROM last_game t
+            JOIN next_game_info g
+                ON g.game_id = t.game_id 
+                AND g.opponent = t.team_abbrev
+        ),
+        shot_map AS (
+        SELECT
+            d.team_abbrev,
+            d.season,
+            e.x_norm, 
+            e.y_norm, 
+            e.shot_distance
+        FROM next_game_details d 
+        JOIN warehouse.fct_events e 
+            ON e.event_team_abbrev = d.team_abbrev
+        JOIN warehouse.fct_team_games g 
+            ON e.game_id = g.game_id
+            AND g.team_abbrev = d.team_abbrev
+            AND g.season = d.season 
+        WHERE e.strength_state = 'PP' 
+            AND e.type_desc_key IN ('shot-on-goal', 'goal')
+            AND g.game_type = 2
+        ),
+        danger_scale AS (
+            SELECT 
+                *,
+                CASE 
+                    WHEN shot_distance < 10 THEN 5
+                    WHEN shot_distance >= 10 AND shot_distance < 20 THEN 4
+                    WHEN shot_distance >= 20 AND shot_distance < 30 THEN 3
+                    WHEN shot_distance >= 30 AND shot_distance < 40 THEN 2
+                    ELSE 1
+                END AS danger_scale
+            FROM shot_map
+        )
+        SELECT *
+        FROM danger_scale
+        """, [meta["team"]]
+    )
+
+    shot_map_cols = [desc[0] for desc in shot_map.description]
+    shot_map_rows = [dict(zip(shot_map_cols, row)) for row in shot_map.fetchall()]
+
+    if not shot_map_rows:
+        raise ValueError(f"No shot map found for team: {meta['opponent']}")
+
+    shot_map_stats = []
+    for row in shot_map_rows:
+        if row["x_norm"] is None: continue
+        point = {
+            "x": float(row["x_norm"]),
+            "y": float(row["y_norm"]),
+            "danger": row["danger_scale"],
+        }
+        shot_map_stats.append(point)
+
+    player_penalties = con.execute(
+        """
+        WITH last_game AS (
+            SELECT 
+                *,
+                LAG(decision) OVER (PARTITION BY season, game_type, team_abbrev ORDER BY game_date, game_id, team_abbrev) AS last_decision
+            FROM warehouse.fct_team_games
+            WHERE game_type = 2
+        ),
+        next_game_info AS (
+            SELECT
+                lg.season,
+                lg.game_id,
+                lg.team_abbrev,
+                lg.opponent,
+            FROM last_game lg
+            WHERE team_abbrev = ?
+                AND lg.decision IS NULL 
+                AND lg.last_decision IS NOT NULL
+                AND lg.game_date >= current_date
+        ),
+        next_game_details AS (
+            SELECT 
+                t.team_abbrev AS team_abbrev,
+                t.rest_days AS restDays,
+                t.is_back_to_back AS backToBack,
+                g.season AS season
+            FROM last_game t
+            JOIN next_game_info g
+                ON g.game_id = t.game_id 
+                AND g.opponent = t.team_abbrev
+        ),
+        penalties_player AS (
+            SELECT 
+                p.player_id,
+                SUM(p.penalties_taken) AS taken,
+                SUM(p.penalties_drawn) AS drawn
+            FROM next_game_details n 
+            JOIN warehouse.fct_team_games t
+                ON n.team_abbrev = t.team_abbrev
+                AND n.season = t.season
+            JOIN warehouse.fct_player_penalties p 
+                ON t.game_id = p.game_id
+                AND p.team_abbrev = n.team_abbrev
+            GROUP BY p.player_id
+        ),
+        top_period AS (
+            SELECT 
+                p.player_id,
+                p.period,
+                SUM(p.penalties_taken) AS taken,
+            FROM next_game_details n 
+            JOIN warehouse.fct_team_games t
+                ON n.team_abbrev = t.team_abbrev
+                AND n.season = t.season
+            JOIN warehouse.fct_player_penalties p 
+                ON t.game_id = p.game_id
+                AND p.team_abbrev = n.team_abbrev
+            GROUP BY p.player_id, p.period 
+            QUALIFY ROW_NUMBER() OVER (PARTITION BY p.player_id ORDER BY taken DESC, period) = 1
+        ),
+        player_info AS (
+            SELECT 
+                g.season, 
+                g.team_abbrev, 
+                g.player_id,
+                COUNT(*) AS games
+            FROM warehouse.fct_player_games g 
+            JOIN next_game_details d 
+                ON d.season = g.season
+                AND d.team_abbrev = g.team_abbrev
+            GROUP BY ALL 
+        )
+        SELECT 
+            d.player_name, 
+            p.taken, 
+            p.drawn, 
+            i.games,
+            t.period,
+            t.taken AS period_taken
+        FROM penalties_player p
+        JOIN top_period t
+            ON p.player_id = t.player_id 
+        JOIN player_info i 
+            ON i.player_id = p.player_id
+        JOIN warehouse.dim_players d
+            ON d.player_id = p.player_id 
+            AND d.season = i.season
+        ORDER BY p.taken DESC LIMIT 4
+        
+        """, [meta["team"]]
+    )
+
+    player_penalties_cols = [desc[0] for desc in player_penalties.description]
+    player_penalties_rows = [dict(zip(player_penalties_cols, row)) for row in player_penalties.fetchall()]
+
+    if not player_penalties_rows:
+        raise ValueError(f"No penalties for players found for team: {meta['opponent']}")
+
+    player_penalties_stats = []
+    for row in player_penalties_rows:
+        if row["player_name"] is None: continue
+        player = {
+            "player": row["player_name"],
+            "taken": stat_builder(row["taken"], row["games"], confidence_builder(row["games"])),
+            "drawn": stat_builder(row["drawn"], row["games"], confidence_builder(row["games"])),
+            "period": stat_builder("OT" if row["period"] == 4 else ordinal(row["period"]), row["period_taken"], confidence_builder(row["period_taken"])),
+        }
+        player_penalties_stats.append(player)
+
+    specialTeams = {}
+    specialTeams["powerPlayUnits"] = [
+        {"name": f"PP Unit {i + 1}", "players": [p["name"] for p in unit]}
+        for i, unit in enumerate(powerPlayUnits)
+    ]
+    specialTeams["shotMap"] = shot_map_stats
+    specialTeams["zoneTime"] = stat_builder("n/a", 0, "low")
+    specialTeams["leagueZoneTime"] = stat_builder("n/a", 0, "low")
+    specialTeams["penalties"] = player_penalties_stats
+    specialTeams["videoChecks"] = []
+    return specialTeams
 
 def coach_summary(con: duckdb.DuckDBPyConnection, meta: dict[str, Any]) -> Any:
     results = con.execute(
@@ -865,7 +1399,10 @@ def validation(report: dict):
 
 if __name__ == "__main__":
     # Assemble final JSON structure
-    reports = build_report(DB_PATH, "DET")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--team", default="DET")
+    args = parser.parse_args()
+    reports = build_report(DB_PATH, args.team)
     validation(reports)
 
     latest_path = Path(REPORT_JSON)

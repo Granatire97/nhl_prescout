@@ -195,6 +195,64 @@ ops:
 
 The same `force` config works for `raw_boxscore` and `raw_shifts`.
 
+### Pre-scout report (JSON contract)
+
+The report the app reads is a single JSON file built by `pipeline/reporting/generate_prescout.py`. It reads the warehouse, finds the team's next regular season game, and builds the report about that game's opponent.
+
+Generate it from the repo root:
+
+```bash
+python -m pipeline.reporting.generate_prescout              # defaults to DET
+python -m pipeline.reporting.generate_prescout --team BOS
+```
+
+Each run writes two files to `app/public/data/`:
+
+| File                                           | Purpose                                        |
+| ---------------------------------------------- | ---------------------------------------------- |
+| `latest.json`                                  | What the app loads                             |
+| `prescout_{TEAM}_{OPPONENT}_{YYYY-MM-DD}.json` | Archive copy, dated by the game's Eastern date |
+
+Run the dbt models first. The generator opens the warehouse read-only, so stop any Dagster run that is writing to it. If the team's most recent game has not been loaded yet, the generator stops with "No upcoming game record found". Load the latest data and run it again.
+
+**The contract.** The TypeScript types in `app/src/types/prescout.ts` are the source of truth. The JSON Schema used for validation is generated from them:
+
+```bash
+cd app
+npx ts-json-schema-generator --path src/types/prescout.ts --type PrescoutData --out ../pipeline/reporting/prescout.schema.json
+```
+
+Every report is validated against `pipeline/reporting/prescout.schema.json` before it is written. A failed check stops the run and lists each problem by JSON path, so a broken report never reaches the app.
+
+Every number in the report is a stat object:
+
+```json
+{ "value": ".875", "sampleSize": 345, "confidence": "high" }
+```
+
+`isEstimate: true` is added when the value is a projection, such as the goalie's start confidence. Confidence comes from the sample size:
+
+| Sample        | High | Medium     | Low       |
+| ------------- | ---- | ---------- | --------- |
+| Games         | 10+  | 5 to 9     | 0 to 4    |
+| Shots against | 300+ | 100 to 299 | under 100 |
+| 5v5 minutes   | 300+ | 100 to 299 | under 100 |
+
+**What is filled in today:**
+
+| Section               | Status                                                                                     |
+| --------------------- | ------------------------------------------------------------------------------------------ |
+| `meta`                | Filled. `dataThroughDate` is the latest completed game across the league.                  |
+| `coach.summary`       | Filled. `keys` and `videoChecks` are empty lists for now.                                  |
+| `coach.specialTeams`  | Filled. `zoneTime` and `leagueZoneTime` are placeholders (`"n/a"`, sample 0, low).         |
+| `coach.goalie`        | Filled. The goalie is whoever started the opponent's most recent game.                     |
+| `coach.gameState`     | Filled. Shot rates are 5v5 only. `emptyNetPull` and `leagueEmptyNetPull` are placeholders. |
+| `coach.faceoffs`      | `null`                                                                                     |
+| `coach.playerTargets` | `null`                                                                                     |
+| `gm.*` (all five)     | `null`                                                                                     |
+
+A `null` section shows "Data not available yet" in the app. Placeholders keep the shape valid until the data behind them is built.
+
 ### Front end
 
 ```bash
