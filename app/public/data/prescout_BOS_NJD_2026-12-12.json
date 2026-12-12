@@ -6,7 +6,7 @@
         "gameDate": "2026-12-12T18:00:00Z",
         "homeAway": "home",
         "dataThroughDate": "2026-12-10",
-        "generatedAt": "2026-12-11T16:46:51.122059+00:00"
+        "generatedAt": "2026-12-11T20:55:28.361299+00:00"
     },
     "coach": {
         "summary": {
@@ -35,20 +35,6 @@
             "forwardLines": [
                 [
                     {
-                        "name": "Connor Brown",
-                        "position": "R",
-                        "toi": {
-                            "value": "17:43",
-                            "sampleSize": 10,
-                            "confidence": "high"
-                        },
-                        "trend": {
-                            "value": "down",
-                            "sampleSize": 10,
-                            "confidence": "high"
-                        }
-                    },
-                    {
                         "name": "Timo Meier",
                         "position": "R",
                         "toi": {
@@ -58,6 +44,20 @@
                         },
                         "trend": {
                             "value": "flat",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        }
+                    },
+                    {
+                        "name": "Connor Brown",
+                        "position": "R",
+                        "toi": {
+                            "value": "17:43",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        },
+                        "trend": {
+                            "value": "down",
                             "sampleSize": 10,
                             "confidence": "high"
                         }
@@ -93,20 +93,6 @@
                         }
                     },
                     {
-                        "name": "Nico Hischier",
-                        "position": "C",
-                        "toi": {
-                            "value": "17:44",
-                            "sampleSize": 10,
-                            "confidence": "high"
-                        },
-                        "trend": {
-                            "value": "flat",
-                            "sampleSize": 10,
-                            "confidence": "high"
-                        }
-                    },
-                    {
                         "name": "Luke Evangelista",
                         "position": "R",
                         "toi": {
@@ -119,23 +105,23 @@
                             "sampleSize": 10,
                             "confidence": "high"
                         }
-                    }
-                ],
-                [
+                    },
                     {
-                        "name": "Evan Rodrigues",
+                        "name": "Nico Hischier",
                         "position": "C",
                         "toi": {
-                            "value": "16:34",
-                            "sampleSize": 9,
-                            "confidence": "medium"
+                            "value": "17:44",
+                            "sampleSize": 10,
+                            "confidence": "high"
                         },
                         "trend": {
                             "value": "flat",
-                            "sampleSize": 9,
-                            "confidence": "medium"
+                            "sampleSize": 10,
+                            "confidence": "high"
                         }
-                    },
+                    }
+                ],
+                [
                     {
                         "name": "Amadeus Lombardi",
                         "position": "C",
@@ -151,6 +137,20 @@
                         }
                     },
                     {
+                        "name": "Evan Rodrigues",
+                        "position": "C",
+                        "toi": {
+                            "value": "16:34",
+                            "sampleSize": 9,
+                            "confidence": "medium"
+                        },
+                        "trend": {
+                            "value": "flat",
+                            "sampleSize": 9,
+                            "confidence": "medium"
+                        }
+                    },
+                    {
                         "name": "Luke Evangelista",
                         "position": "R",
                         "toi": {
@@ -166,20 +166,6 @@
                     }
                 ],
                 [
-                    {
-                        "name": "Jesper Boqvist",
-                        "position": "C",
-                        "toi": {
-                            "value": "11:29",
-                            "sampleSize": 10,
-                            "confidence": "high"
-                        },
-                        "trend": {
-                            "value": "up",
-                            "sampleSize": 10,
-                            "confidence": "high"
-                        }
-                    },
                     {
                         "name": "Amadeus Lombardi",
                         "position": "C",
@@ -207,25 +193,25 @@
                             "sampleSize": 9,
                             "confidence": "medium"
                         }
+                    },
+                    {
+                        "name": "Jesper Boqvist",
+                        "position": "C",
+                        "toi": {
+                            "value": "11:29",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        },
+                        "trend": {
+                            "value": "up",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        }
                     }
                 ]
             ],
             "defensePairs": [
                 [
-                    {
-                        "name": "Luke Hughes",
-                        "position": "D",
-                        "toi": {
-                            "value": "25:03",
-                            "sampleSize": 10,
-                            "confidence": "high"
-                        },
-                        "trend": {
-                            "value": "down",
-                            "sampleSize": 10,
-                            "confidence": "high"
-                        }
-                    },
                     {
                         "name": "Brett Pesce",
                         "position": "D",
@@ -239,23 +225,23 @@
                             "sampleSize": 8,
                             "confidence": "medium"
                         }
-                    }
-                ],
-                [
+                    },
                     {
-                        "name": "Jonas Siegenthaler",
+                        "name": "Luke Hughes",
                         "position": "D",
                         "toi": {
-                            "value": "20:27",
+                            "value": "25:03",
                             "sampleSize": 10,
                             "confidence": "high"
                         },
                         "trend": {
-                            "value": "up",
+                            "value": "down",
                             "sampleSize": 10,
                             "confidence": "high"
                         }
-                    },
+                    }
+                ],
+                [
                     {
                         "name": "Dougie Hamilton",
                         "position": "D",
@@ -269,23 +255,23 @@
                             "sampleSize": 10,
                             "confidence": "high"
                         }
+                    },
+                    {
+                        "name": "Jonas Siegenthaler",
+                        "position": "D",
+                        "toi": {
+                            "value": "20:27",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        },
+                        "trend": {
+                            "value": "up",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        }
                     }
                 ],
                 [
-                    {
-                        "name": "Brenden Dillon",
-                        "position": "D",
-                        "toi": {
-                            "value": "13:32",
-                            "sampleSize": 6,
-                            "confidence": "medium"
-                        },
-                        "trend": {
-                            "value": "down",
-                            "sampleSize": 6,
-                            "confidence": "medium"
-                        }
-                    },
                     {
                         "name": "Declan Chisholm",
                         "position": "D",
@@ -297,6 +283,20 @@
                         "trend": {
                             "value": "flat",
                             "sampleSize": 9,
+                            "confidence": "medium"
+                        }
+                    },
+                    {
+                        "name": "Brenden Dillon",
+                        "position": "D",
+                        "toi": {
+                            "value": "13:32",
+                            "sampleSize": 6,
+                            "confidence": "medium"
+                        },
+                        "trend": {
+                            "value": "down",
+                            "sampleSize": 6,
                             "confidence": "medium"
                         }
                     }

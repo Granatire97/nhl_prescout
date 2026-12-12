@@ -253,6 +253,43 @@ Every number in the report is a stat object:
 
 A `null` section shows "Data not available yet" in the app. Placeholders keep the shape valid until the data behind them is built.
 
+### Nightly schedule
+
+The whole pipeline runs on its own every night at **3:00 a.m. Eastern**:
+
+1. Ingestion: schedules, play-by-play, boxscores and shifts for any new games, then the raw tables
+2. dbt: every model and test
+3. Report: `report_asset` builds the next pre-scout and writes `latest.json` plus the dated archive file
+
+The report asset depends on the dbt models, so if ingestion or dbt fails, no report is written and the last good `latest.json` stays in place. A normal run takes about 3 minutes (Dec 2026, local Mac).
+
+The job is `all_assets_job` and the schedule is `daily_job_schedule`, both defined in `pipeline/schedules.py`.
+
+**Run it.** Schedules only fire while the Dagster daemon is running, so keep Dagster up and stop the Mac from sleeping:
+
+```bash
+caffeinate -i dagster dev
+```
+
+Keep the laptop plugged in with the lid open. `caffeinate` stops idle sleep only while Dagster is running.
+
+**Check it.** In the Dagster UI, **Automation** shows the schedule and its last tick. Click `report_asset` to see the opponent, game date, file name and data-through date from the latest run.
+
+**Run it now.** Open **Jobs → all_assets_job → Materialize all**.
+
+**Change the team.** The report defaults to DET. To run it for another team, open the launchpad for `all_assets_job` and set:
+
+```yaml
+ops:
+  report_asset:
+    config:
+      team: BOS
+```
+
+**Change the time.** Edit `cron_schedule` in `pipeline/schedules.py` (default `"0 3 * * *"`, timezone `America/New_York`). 3:00 a.m. leaves room for late west coast games, which end around 1:30 a.m. Eastern.
+
+**Turn it off.** Toggle `daily_job_schedule` off under **Automation**. The schedule is defined with `default_status=RUNNING`, so it turns back on when Dagster restarts unless you change that.
+
 ### Front end
 
 ```bash

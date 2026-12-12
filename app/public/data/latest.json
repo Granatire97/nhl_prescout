@@ -2,32 +2,32 @@
     "meta": {
         "schemaVersion": "1.0.0",
         "team": "DET",
-        "opponent": "NYR",
-        "gameDate": "2026-12-12T00:00:00Z",
+        "opponent": "FLA",
+        "gameDate": "2026-12-13T00:00:00Z",
         "homeAway": "home",
-        "dataThroughDate": "2026-12-10",
-        "generatedAt": "2026-12-11T17:43:03.132366+00:00"
+        "dataThroughDate": "2026-12-11",
+        "generatedAt": "2026-12-12T08:02:21.127091+00:00"
     },
     "coach": {
         "summary": {
             "record": {
-                "value": "15-14-2",
-                "sampleSize": 31,
+                "value": "19-10-3",
+                "sampleSize": 32,
                 "confidence": "high"
             },
             "lastTen": {
-                "value": "3-6-1",
+                "value": "7-3-0",
                 "sampleSize": 10,
                 "confidence": "high"
             },
             "restDays": {
-                "value": 2,
-                "sampleSize": 31,
+                "value": 1,
+                "sampleSize": 32,
                 "confidence": "high"
             },
             "backToBack": {
                 "value": false,
-                "sampleSize": 31,
+                "sampleSize": 32,
                 "confidence": "high"
             },
             "keys": [],
@@ -35,82 +35,38 @@
             "forwardLines": [
                 [
                     {
-                        "name": "Alexis Lafreni\u00e8re",
+                        "name": "Brad Marchand",
                         "position": "L",
                         "toi": {
-                            "value": "18:07",
-                            "sampleSize": 10,
-                            "confidence": "high"
-                        },
-                        "trend": {
-                            "value": "down",
-                            "sampleSize": 10,
-                            "confidence": "high"
-                        }
-                    },
-                    {
-                        "name": "Tye Kartye",
-                        "position": "L",
-                        "toi": {
-                            "value": "18:32",
-                            "sampleSize": 10,
-                            "confidence": "high"
-                        },
-                        "trend": {
-                            "value": "down",
-                            "sampleSize": 10,
-                            "confidence": "high"
-                        }
-                    },
-                    {
-                        "name": "J.T. Miller",
-                        "position": "C",
-                        "toi": {
-                            "value": "20:33",
-                            "sampleSize": 10,
-                            "confidence": "high"
-                        },
-                        "trend": {
-                            "value": "down",
-                            "sampleSize": 10,
-                            "confidence": "high"
-                        }
-                    }
-                ],
-                [
-                    {
-                        "name": "Jaroslav Chmelar",
-                        "position": "R",
-                        "toi": {
-                            "value": "11:24",
-                            "sampleSize": 10,
-                            "confidence": "high"
-                        },
-                        "trend": {
-                            "value": "up",
-                            "sampleSize": 10,
-                            "confidence": "high"
-                        }
-                    },
-                    {
-                        "name": "Eeli Tolvanen",
-                        "position": "R",
-                        "toi": {
-                            "value": "12:39",
-                            "sampleSize": 9,
+                            "value": "14:28",
+                            "sampleSize": 8,
                             "confidence": "medium"
                         },
                         "trend": {
-                            "value": "down",
-                            "sampleSize": 9,
+                            "value": "flat",
+                            "sampleSize": 8,
                             "confidence": "medium"
                         }
                     },
                     {
-                        "name": "Noah Laba",
+                        "name": "Anton Lundell",
                         "position": "C",
                         "toi": {
-                            "value": "14:19",
+                            "value": "16:58",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        },
+                        "trend": {
+                            "value": "flat",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        }
+                    },
+                    {
+                        "name": "Eetu Luostarinen",
+                        "position": "C",
+                        "toi": {
+                            "value": "16:26",
                             "sampleSize": 10,
                             "confidence": "high"
                         },
@@ -123,82 +79,126 @@
                 ],
                 [
                     {
-                        "name": "Glenn Gawdin",
+                        "name": "Sam Bennett",
                         "position": "C",
                         "toi": {
-                            "value": "8:42",
-                            "sampleSize": 8,
-                            "confidence": "medium"
-                        },
-                        "trend": {
-                            "value": "flat",
-                            "sampleSize": 8,
-                            "confidence": "medium"
-                        }
-                    },
-                    {
-                        "name": "Matt Rempe",
-                        "position": "C",
-                        "toi": {
-                            "value": "8:20",
-                            "sampleSize": 9,
-                            "confidence": "medium"
+                            "value": "16:43",
+                            "sampleSize": 10,
+                            "confidence": "high"
                         },
                         "trend": {
                             "value": "up",
-                            "sampleSize": 9,
-                            "confidence": "medium"
+                            "sampleSize": 10,
+                            "confidence": "high"
                         }
                     },
                     {
-                        "name": "Taylor Raddysh",
-                        "position": "R",
+                        "name": "Matthew Tkachuk",
+                        "position": "L",
                         "toi": {
-                            "value": "11:05",
-                            "sampleSize": 8,
-                            "confidence": "medium"
+                            "value": "17:16",
+                            "sampleSize": 10,
+                            "confidence": "high"
                         },
                         "trend": {
-                            "value": "down",
-                            "sampleSize": 8,
-                            "confidence": "medium"
+                            "value": "flat",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        }
+                    },
+                    {
+                        "name": "Carter Verhaeghe",
+                        "position": "C",
+                        "toi": {
+                            "value": "17:15",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        },
+                        "trend": {
+                            "value": "flat",
+                            "sampleSize": 10,
+                            "confidence": "high"
                         }
                     }
                 ],
                 [
                     {
-                        "name": "Gabe Perreault",
-                        "position": "R",
-                        "toi": {
-                            "value": "17:21",
-                            "sampleSize": 3,
-                            "confidence": "low"
-                        },
-                        "trend": {
-                            "value": "flat",
-                            "sampleSize": 3,
-                            "confidence": "low"
-                        }
-                    },
-                    {
-                        "name": "Mika Zibanejad",
+                        "name": "Aleksander Barkov",
                         "position": "C",
                         "toi": {
-                            "value": "20:13",
-                            "sampleSize": 9,
+                            "value": "19:36",
+                            "sampleSize": 8,
                             "confidence": "medium"
                         },
                         "trend": {
                             "value": "flat",
+                            "sampleSize": 8,
+                            "confidence": "medium"
+                        }
+                    },
+                    {
+                        "name": "Sam Reinhart",
+                        "position": "C",
+                        "toi": {
+                            "value": "20:05",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        },
+                        "trend": {
+                            "value": "flat",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        }
+                    },
+                    {
+                        "name": "Brady Tkachuk",
+                        "position": "L",
+                        "toi": {
+                            "value": "16:35",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        },
+                        "trend": {
+                            "value": "flat",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        }
+                    }
+                ],
+                [
+                    {
+                        "name": "Bokondji Imama",
+                        "position": "L",
+                        "toi": {
+                            "value": "6:47",
+                            "sampleSize": 8,
+                            "confidence": "medium"
+                        },
+                        "trend": {
+                            "value": "flat",
+                            "sampleSize": 8,
+                            "confidence": "medium"
+                        }
+                    },
+                    {
+                        "name": "Lars Eller",
+                        "position": "C",
+                        "toi": {
+                            "value": "11:26",
+                            "sampleSize": 9,
+                            "confidence": "medium"
+                        },
+                        "trend": {
+                            "value": "down",
                             "sampleSize": 9,
                             "confidence": "medium"
                         }
                     },
                     {
-                        "name": "Alexis Lafreni\u00e8re",
+                        "name": "Sandis Vilmanis",
                         "position": "L",
                         "toi": {
-                            "value": "18:07",
+                            "value": "9:41",
                             "sampleSize": 10,
                             "confidence": "high"
                         },
@@ -213,40 +213,10 @@
             "defensePairs": [
                 [
                     {
-                        "name": "Vladislav Gavrikov",
+                        "name": "Aaron Ekblad",
                         "position": "D",
                         "toi": {
-                            "value": "21:04",
-                            "sampleSize": 10,
-                            "confidence": "high"
-                        },
-                        "trend": {
-                            "value": "up",
-                            "sampleSize": 10,
-                            "confidence": "high"
-                        }
-                    },
-                    {
-                        "name": "Adam Fox",
-                        "position": "D",
-                        "toi": {
-                            "value": "22:05",
-                            "sampleSize": 9,
-                            "confidence": "medium"
-                        },
-                        "trend": {
-                            "value": "down",
-                            "sampleSize": 9,
-                            "confidence": "medium"
-                        }
-                    }
-                ],
-                [
-                    {
-                        "name": "Marcus Pettersson",
-                        "position": "D",
-                        "toi": {
-                            "value": "21:38",
+                            "value": "21:48",
                             "sampleSize": 10,
                             "confidence": "high"
                         },
@@ -257,26 +227,10 @@
                         }
                     },
                     {
-                        "name": "Sean Durzi",
+                        "name": "Gustav Forsling",
                         "position": "D",
                         "toi": {
-                            "value": "20:30",
-                            "sampleSize": 9,
-                            "confidence": "medium"
-                        },
-                        "trend": {
-                            "value": "down",
-                            "sampleSize": 9,
-                            "confidence": "medium"
-                        }
-                    }
-                ],
-                [
-                    {
-                        "name": "Braden Schneider",
-                        "position": "D",
-                        "toi": {
-                            "value": "18:22",
+                            "value": "21:50",
                             "sampleSize": 10,
                             "confidence": "high"
                         },
@@ -285,59 +239,105 @@
                             "sampleSize": 10,
                             "confidence": "high"
                         }
-                    },
+                    }
+                ],
+                [
                     {
-                        "name": "Scott Morrow",
+                        "name": "Seth Jones",
                         "position": "D",
                         "toi": {
-                            "value": "15:13",
-                            "sampleSize": 9,
-                            "confidence": "medium"
+                            "value": "23:50",
+                            "sampleSize": 10,
+                            "confidence": "high"
                         },
                         "trend": {
                             "value": "flat",
-                            "sampleSize": 9,
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        }
+                    },
+                    {
+                        "name": "Niko Mikkola",
+                        "position": "D",
+                        "toi": {
+                            "value": "20:33",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        },
+                        "trend": {
+                            "value": "up",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        }
+                    }
+                ],
+                [
+                    {
+                        "name": "Dmitry Kulikov",
+                        "position": "D",
+                        "toi": {
+                            "value": "13:57",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        },
+                        "trend": {
+                            "value": "flat",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        }
+                    },
+                    {
+                        "name": "Radko Gudas",
+                        "position": "D",
+                        "toi": {
+                            "value": "10:58",
+                            "sampleSize": 7,
+                            "confidence": "medium"
+                        },
+                        "trend": {
+                            "value": "down",
+                            "sampleSize": 7,
                             "confidence": "medium"
                         }
                     }
                 ]
             ],
             "goalie": {
-                "name": "Dylan Garand",
+                "name": "Jacob Markstrom",
                 "savePct": {
-                    "value": ".899",
-                    "sampleSize": 484,
+                    "value": ".904",
+                    "sampleSize": 460,
                     "confidence": "high"
                 },
                 "lastTenSavePct": {
-                    "value": ".898",
-                    "sampleSize": 256,
+                    "value": ".919",
+                    "sampleSize": 258,
                     "confidence": "medium"
                 },
                 "startConfidence": {
                     "value": "Likely",
-                    "sampleSize": 17,
+                    "sampleSize": 19,
                     "confidence": "high",
                     "isEstimate": true
                 }
             },
             "powerPlay": {
-                "value": "22.5%",
-                "sampleSize": 31,
+                "value": "23.0%",
+                "sampleSize": 32,
                 "confidence": "high"
             },
             "powerPlayRank": {
-                "value": "17th",
+                "value": "15th",
                 "sampleSize": 32,
                 "confidence": "high"
             },
             "penaltyKill": {
-                "value": "84.0%",
-                "sampleSize": 31,
+                "value": "83.6%",
+                "sampleSize": 32,
                 "confidence": "high"
             },
             "penaltyKillRank": {
-                "value": "4th",
+                "value": "3rd",
                 "sampleSize": 32,
                 "confidence": "high"
             }
@@ -347,353 +347,668 @@
                 {
                     "name": "PP Unit 1",
                     "players": [
-                        "Mika Zibanejad",
-                        "J.T. Miller",
-                        "Adam Fox",
-                        "Alexis Lafreni\u00e8re",
-                        "Gabe Perreault"
+                        "Aleksander Barkov",
+                        "Seth Jones",
+                        "Sam Reinhart",
+                        "Matthew Tkachuk",
+                        "Brady Tkachuk"
                     ]
                 },
                 {
                     "name": "PP Unit 2",
                     "players": [
-                        "Taylor Raddysh",
-                        "Eeli Tolvanen",
-                        "Sean Durzi",
-                        "Will Cuylle",
-                        "Scott Morrow"
+                        "Brad Marchand",
+                        "Carter Verhaeghe",
+                        "Aaron Ekblad",
+                        "Sam Bennett",
+                        "Anton Lundell"
                     ]
                 }
             ],
             "shotMap": [
                 {
-                    "x": 69.0,
-                    "y": 21.0,
+                    "x": 66.0,
+                    "y": 16.0,
                     "danger": 3
                 },
                 {
-                    "x": 79.0,
-                    "y": 2.0,
+                    "x": 88.0,
+                    "y": -4.0,
+                    "danger": 5
+                },
+                {
+                    "x": 67.0,
+                    "y": 26.0,
+                    "danger": 2
+                },
+                {
+                    "x": 70.0,
+                    "y": 22.0,
+                    "danger": 3
+                },
+                {
+                    "x": 78.0,
+                    "y": 19.0,
+                    "danger": 3
+                },
+                {
+                    "x": 56.0,
+                    "y": -6.0,
+                    "danger": 2
+                },
+                {
+                    "x": 71.0,
+                    "y": 18.0,
+                    "danger": 3
+                },
+                {
+                    "x": 66.0,
+                    "y": -25.0,
+                    "danger": 2
+                },
+                {
+                    "x": 82.0,
+                    "y": 0.0,
+                    "danger": 5
+                },
+                {
+                    "x": 74.0,
+                    "y": -2.0,
                     "danger": 4
                 },
                 {
                     "x": 63.0,
-                    "y": -2.0,
+                    "y": -12.0,
                     "danger": 3
                 },
                 {
-                    "x": 55.0,
-                    "y": 14.0,
-                    "danger": 2
-                },
-                {
-                    "x": 37.0,
-                    "y": 19.0,
-                    "danger": 1
-                },
-                {
-                    "x": 60.0,
-                    "y": -16.0,
-                    "danger": 2
-                },
-                {
-                    "x": 81.0,
-                    "y": 0.0,
-                    "danger": 5
-                },
-                {
-                    "x": 80.0,
-                    "y": 0.0,
-                    "danger": 5
-                },
-                {
-                    "x": 29.0,
-                    "y": 39.0,
-                    "danger": 1
-                },
-                {
-                    "x": 35.0,
-                    "y": -8.0,
-                    "danger": 1
-                },
-                {
-                    "x": 79.0,
-                    "y": 5.0,
-                    "danger": 4
-                },
-                {
-                    "x": 86.0,
-                    "y": 6.0,
-                    "danger": 5
-                },
-                {
-                    "x": 87.0,
-                    "y": 7.0,
-                    "danger": 5
-                },
-                {
-                    "x": 71.0,
-                    "y": -9.0,
-                    "danger": 3
-                },
-                {
-                    "x": 42.0,
-                    "y": -6.0,
-                    "danger": 1
-                },
-                {
-                    "x": 82.0,
-                    "y": 0.0,
-                    "danger": 5
-                },
-                {
-                    "x": 76.0,
-                    "y": -10.0,
-                    "danger": 4
-                },
-                {
-                    "x": 82.0,
-                    "y": -1.0,
-                    "danger": 5
-                },
-                {
-                    "x": 84.0,
-                    "y": -1.0,
-                    "danger": 5
-                },
-                {
-                    "x": 84.0,
-                    "y": -2.0,
-                    "danger": 5
-                },
-                {
-                    "x": 55.0,
-                    "y": 21.0,
-                    "danger": 2
-                },
-                {
-                    "x": 30.0,
-                    "y": -29.0,
-                    "danger": 1
-                },
-                {
-                    "x": 29.0,
+                    "x": 41.0,
                     "y": 10.0,
                     "danger": 1
                 },
                 {
-                    "x": 63.0,
-                    "y": 25.0,
+                    "x": 54.0,
+                    "y": 7.0,
                     "danger": 2
                 },
                 {
-                    "x": 80.0,
-                    "y": -8.0,
+                    "x": 71.0,
+                    "y": -28.0,
+                    "danger": 2
+                },
+                {
+                    "x": 75.0,
+                    "y": -6.0,
                     "danger": 4
                 },
                 {
-                    "x": 49.0,
-                    "y": 12.0,
+                    "x": 34.0,
+                    "y": -21.0,
                     "danger": 1
                 },
                 {
-                    "x": 88.0,
+                    "x": 85.0,
+                    "y": -7.0,
+                    "danger": 5
+                },
+                {
+                    "x": 84.0,
+                    "y": -5.0,
+                    "danger": 5
+                },
+                {
+                    "x": 82.0,
+                    "y": -2.0,
+                    "danger": 5
+                },
+                {
+                    "x": 68.0,
+                    "y": -25.0,
+                    "danger": 2
+                },
+                {
+                    "x": 73.0,
+                    "y": -6.0,
+                    "danger": 4
+                },
+                {
+                    "x": 69.0,
+                    "y": 21.0,
+                    "danger": 3
+                },
+                {
+                    "x": 65.0,
+                    "y": -21.0,
+                    "danger": 2
+                },
+                {
+                    "x": 52.0,
+                    "y": 15.0,
+                    "danger": 2
+                },
+                {
+                    "x": 60.0,
+                    "y": -24.0,
+                    "danger": 2
+                },
+                {
+                    "x": 29.0,
+                    "y": -38.0,
+                    "danger": 1
+                },
+                {
+                    "x": 58.0,
+                    "y": -20.0,
+                    "danger": 2
+                },
+                {
+                    "x": 71.0,
+                    "y": -4.0,
+                    "danger": 4
+                },
+                {
+                    "x": 67.0,
+                    "y": 9.0,
+                    "danger": 3
+                },
+                {
+                    "x": 52.0,
+                    "y": -12.0,
+                    "danger": 2
+                },
+                {
+                    "x": 91.0,
                     "y": 7.0,
                     "danger": 5
                 },
                 {
-                    "x": 65.0,
-                    "y": 6.0,
-                    "danger": 3
-                },
-                {
-                    "x": 33.0,
-                    "y": -14.0,
-                    "danger": 1
-                },
-                {
-                    "x": 87.0,
-                    "y": -3.0,
-                    "danger": 5
-                },
-                {
-                    "x": 59.0,
-                    "y": -26.0,
-                    "danger": 2
-                },
-                {
-                    "x": 65.0,
-                    "y": 23.0,
-                    "danger": 2
-                },
-                {
-                    "x": 62.0,
-                    "y": -23.0,
-                    "danger": 2
-                },
-                {
-                    "x": 38.0,
-                    "y": 18.0,
-                    "danger": 1
-                },
-                {
-                    "x": 44.0,
-                    "y": 9.0,
-                    "danger": 1
-                },
-                {
                     "x": 80.0,
-                    "y": -14.0,
-                    "danger": 4
-                },
-                {
-                    "x": 79.0,
-                    "y": 0.0,
-                    "danger": 4
-                },
-                {
-                    "x": 69.0,
-                    "y": -1.0,
-                    "danger": 3
-                },
-                {
-                    "x": 53.0,
-                    "y": 12.0,
-                    "danger": 2
-                },
-                {
-                    "x": 81.0,
-                    "y": 14.0,
-                    "danger": 4
-                },
-                {
-                    "x": 75.0,
-                    "y": -1.0,
-                    "danger": 4
-                },
-                {
-                    "x": 71.0,
-                    "y": 3.0,
-                    "danger": 4
-                },
-                {
-                    "x": 84.0,
-                    "y": -6.0,
-                    "danger": 5
-                },
-                {
-                    "x": 69.0,
-                    "y": -20.0,
-                    "danger": 3
-                },
-                {
-                    "x": 42.0,
-                    "y": 23.0,
-                    "danger": 1
-                },
-                {
-                    "x": 83.0,
-                    "y": -6.0,
-                    "danger": 5
-                },
-                {
-                    "x": 48.0,
-                    "y": -20.0,
-                    "danger": 1
-                },
-                {
-                    "x": 83.0,
-                    "y": -6.0,
-                    "danger": 5
-                },
-                {
-                    "x": 78.0,
-                    "y": -5.0,
-                    "danger": 4
-                },
-                {
-                    "x": 45.0,
-                    "y": 4.0,
-                    "danger": 1
-                },
-                {
-                    "x": 79.0,
-                    "y": 2.0,
-                    "danger": 4
-                },
-                {
-                    "x": 83.0,
                     "y": 11.0,
                     "danger": 4
                 },
                 {
                     "x": 76.0,
-                    "y": 9.0,
+                    "y": -13.0,
                     "danger": 4
                 },
                 {
-                    "x": 73.0,
-                    "y": -3.0,
-                    "danger": 4
-                },
-                {
-                    "x": 56.0,
-                    "y": 23.0,
-                    "danger": 1
-                },
-                {
-                    "x": 85.0,
-                    "y": -2.0,
-                    "danger": 5
-                },
-                {
-                    "x": 82.0,
-                    "y": -6.0,
-                    "danger": 5
-                },
-                {
-                    "x": 84.0,
-                    "y": -2.0,
-                    "danger": 5
-                },
-                {
-                    "x": 50.0,
-                    "y": 7.0,
-                    "danger": 2
-                },
-                {
-                    "x": 76.0,
+                    "x": 70.0,
                     "y": 20.0,
                     "danger": 3
                 },
                 {
-                    "x": 83.0,
+                    "x": 35.0,
+                    "y": -5.0,
+                    "danger": 1
+                },
+                {
+                    "x": 88.0,
+                    "y": -6.0,
+                    "danger": 5
+                },
+                {
+                    "x": 74.0,
+                    "y": -8.0,
+                    "danger": 4
+                },
+                {
+                    "x": 30.0,
+                    "y": -3.0,
+                    "danger": 1
+                },
+                {
+                    "x": 80.0,
+                    "y": 8.0,
+                    "danger": 4
+                },
+                {
+                    "x": 75.0,
                     "y": 9.0,
                     "danger": 4
                 },
                 {
-                    "x": 67.0,
+                    "x": 61.0,
+                    "y": -26.0,
+                    "danger": 2
+                },
+                {
+                    "x": 73.0,
+                    "y": -13.0,
+                    "danger": 3
+                },
+                {
+                    "x": 83.0,
+                    "y": -2.0,
+                    "danger": 5
+                },
+                {
+                    "x": 64.0,
                     "y": 23.0,
                     "danger": 2
                 },
                 {
-                    "x": 44.0,
-                    "y": 21.0,
+                    "x": 83.0,
+                    "y": -3.0,
+                    "danger": 5
+                },
+                {
+                    "x": 74.0,
+                    "y": -12.0,
+                    "danger": 4
+                },
+                {
+                    "x": 77.0,
+                    "y": -20.0,
+                    "danger": 3
+                },
+                {
+                    "x": 56.0,
+                    "y": -37.0,
                     "danger": 1
                 },
                 {
-                    "x": 51.0,
+                    "x": 69.0,
+                    "y": -14.0,
+                    "danger": 3
+                },
+                {
+                    "x": 81.0,
+                    "y": -10.0,
+                    "danger": 4
+                },
+                {
+                    "x": 78.0,
+                    "y": -2.0,
+                    "danger": 4
+                },
+                {
+                    "x": 81.0,
+                    "y": 16.0,
+                    "danger": 4
+                },
+                {
+                    "x": 57.0,
+                    "y": 24.0,
+                    "danger": 1
+                },
+                {
+                    "x": 83.0,
                     "y": 7.0,
+                    "danger": 5
+                },
+                {
+                    "x": 54.0,
+                    "y": 13.0,
                     "danger": 2
+                },
+                {
+                    "x": 61.0,
+                    "y": 12.0,
+                    "danger": 2
+                },
+                {
+                    "x": 57.0,
+                    "y": -18.0,
+                    "danger": 2
+                },
+                {
+                    "x": 84.0,
+                    "y": -12.0,
+                    "danger": 4
+                },
+                {
+                    "x": 46.0,
+                    "y": -19.0,
+                    "danger": 1
+                },
+                {
+                    "x": 36.0,
+                    "y": -41.0,
+                    "danger": 1
+                },
+                {
+                    "x": 41.0,
+                    "y": 32.0,
+                    "danger": 1
+                },
+                {
+                    "x": 82.0,
+                    "y": -15.0,
+                    "danger": 4
+                },
+                {
+                    "x": 69.0,
+                    "y": -1.0,
+                    "danger": 3
+                },
+                {
+                    "x": 73.0,
+                    "y": -22.0,
+                    "danger": 3
+                },
+                {
+                    "x": 63.0,
+                    "y": -11.0,
+                    "danger": 3
+                },
+                {
+                    "x": 76.0,
+                    "y": -22.0,
+                    "danger": 3
+                },
+                {
+                    "x": 82.0,
+                    "y": 3.0,
+                    "danger": 5
+                },
+                {
+                    "x": 69.0,
+                    "y": -31.0,
+                    "danger": 2
+                },
+                {
+                    "x": 62.0,
+                    "y": 25.0,
+                    "danger": 2
+                },
+                {
+                    "x": 82.0,
+                    "y": 3.0,
+                    "danger": 5
+                },
+                {
+                    "x": 40.0,
+                    "y": -7.0,
+                    "danger": 1
+                },
+                {
+                    "x": 85.0,
+                    "y": -7.0,
+                    "danger": 5
+                },
+                {
+                    "x": 85.0,
+                    "y": -6.0,
+                    "danger": 5
+                },
+                {
+                    "x": 87.0,
+                    "y": -4.0,
+                    "danger": 5
+                },
+                {
+                    "x": 64.0,
+                    "y": -23.0,
+                    "danger": 2
+                },
+                {
+                    "x": 62.0,
+                    "y": -7.0,
+                    "danger": 3
+                },
+                {
+                    "x": 82.0,
+                    "y": 1.0,
+                    "danger": 5
+                },
+                {
+                    "x": 85.0,
+                    "y": -9.0,
+                    "danger": 5
+                },
+                {
+                    "x": 59.0,
+                    "y": -17.0,
+                    "danger": 2
+                },
+                {
+                    "x": 85.0,
+                    "y": -6.0,
+                    "danger": 5
+                },
+                {
+                    "x": 82.0,
+                    "y": 1.0,
+                    "danger": 5
+                },
+                {
+                    "x": 77.0,
+                    "y": -7.0,
+                    "danger": 4
+                },
+                {
+                    "x": 60.0,
+                    "y": 21.0,
+                    "danger": 2
+                },
+                {
+                    "x": 38.0,
+                    "y": 0.0,
+                    "danger": 1
+                },
+                {
+                    "x": 57.0,
+                    "y": -15.0,
+                    "danger": 2
+                },
+                {
+                    "x": 46.0,
+                    "y": -18.0,
+                    "danger": 1
+                },
+                {
+                    "x": 47.0,
+                    "y": -3.0,
+                    "danger": 1
+                },
+                {
+                    "x": 98.0,
+                    "y": -4.0,
+                    "danger": 5
+                },
+                {
+                    "x": 55.0,
+                    "y": 16.0,
+                    "danger": 2
+                },
+                {
+                    "x": 78.0,
+                    "y": -2.0,
+                    "danger": 4
+                },
+                {
+                    "x": 44.0,
+                    "y": -35.0,
+                    "danger": 1
+                },
+                {
+                    "x": 83.0,
+                    "y": -5.0,
+                    "danger": 5
+                },
+                {
+                    "x": 76.0,
+                    "y": -2.0,
+                    "danger": 4
+                },
+                {
+                    "x": 59.0,
+                    "y": 31.0,
+                    "danger": 1
+                },
+                {
+                    "x": 39.0,
+                    "y": -11.0,
+                    "danger": 1
+                },
+                {
+                    "x": 77.0,
+                    "y": 12.0,
+                    "danger": 4
+                },
+                {
+                    "x": 81.0,
+                    "y": -11.0,
+                    "danger": 4
+                },
+                {
+                    "x": 73.0,
+                    "y": 37.0,
+                    "danger": 1
+                },
+                {
+                    "x": 81.0,
+                    "y": 3.0,
+                    "danger": 5
+                },
+                {
+                    "x": 86.0,
+                    "y": 4.0,
+                    "danger": 5
+                },
+                {
+                    "x": 67.0,
+                    "y": 16.0,
+                    "danger": 3
+                },
+                {
+                    "x": 73.0,
+                    "y": -6.0,
+                    "danger": 4
+                },
+                {
+                    "x": 80.0,
+                    "y": -8.0,
+                    "danger": 4
+                },
+                {
+                    "x": 65.0,
+                    "y": 2.0,
+                    "danger": 3
+                },
+                {
+                    "x": 81.0,
+                    "y": 1.0,
+                    "danger": 5
+                },
+                {
+                    "x": 35.0,
+                    "y": 24.0,
+                    "danger": 1
+                },
+                {
+                    "x": 13.0,
+                    "y": 26.0,
+                    "danger": 1
+                },
+                {
+                    "x": 84.0,
+                    "y": -7.0,
+                    "danger": 5
+                },
+                {
+                    "x": 63.0,
+                    "y": 21.0,
+                    "danger": 2
+                },
+                {
+                    "x": 84.0,
+                    "y": 4.0,
+                    "danger": 5
+                },
+                {
+                    "x": 33.0,
+                    "y": -10.0,
+                    "danger": 1
+                },
+                {
+                    "x": 79.0,
+                    "y": 0.0,
+                    "danger": 4
+                },
+                {
+                    "x": 71.0,
+                    "y": -23.0,
+                    "danger": 3
+                },
+                {
+                    "x": 55.0,
+                    "y": -4.0,
+                    "danger": 2
+                },
+                {
+                    "x": 31.0,
+                    "y": -5.0,
+                    "danger": 1
+                },
+                {
+                    "x": 86.0,
+                    "y": 7.0,
+                    "danger": 5
+                },
+                {
+                    "x": 85.0,
+                    "y": 2.0,
+                    "danger": 5
+                },
+                {
+                    "x": 84.0,
+                    "y": -8.0,
+                    "danger": 5
+                },
+                {
+                    "x": 85.0,
+                    "y": -3.0,
+                    "danger": 5
+                },
+                {
+                    "x": 82.0,
+                    "y": 0.0,
+                    "danger": 5
+                },
+                {
+                    "x": 85.0,
+                    "y": 8.0,
+                    "danger": 5
+                },
+                {
+                    "x": 76.0,
+                    "y": -19.0,
+                    "danger": 3
                 },
                 {
                     "x": 58.0,
-                    "y": -19.0,
+                    "y": 14.0,
                     "danger": 2
                 },
                 {
-                    "x": 53.0,
-                    "y": 23.0,
+                    "x": 89.0,
+                    "y": 10.0,
+                    "danger": 4
+                },
+                {
+                    "x": 59.0,
+                    "y": 21.0,
+                    "danger": 2
+                },
+                {
+                    "x": 67.0,
+                    "y": -21.0,
+                    "danger": 2
+                },
+                {
+                    "x": 73.0,
+                    "y": -1.0,
+                    "danger": 4
+                },
+                {
+                    "x": 58.0,
+                    "y": 5.0,
+                    "danger": 2
+                },
+                {
+                    "x": 36.0,
+                    "y": -21.0,
                     "danger": 1
                 },
                 {
@@ -702,143 +1017,123 @@
                     "danger": 5
                 },
                 {
-                    "x": 83.0,
-                    "y": 2.0,
-                    "danger": 5
-                },
-                {
-                    "x": 85.0,
+                    "x": 35.0,
                     "y": -1.0,
+                    "danger": 1
+                },
+                {
+                    "x": 88.0,
+                    "y": 1.0,
                     "danger": 5
                 },
                 {
-                    "x": 77.0,
-                    "y": -4.0,
-                    "danger": 4
+                    "x": 82.0,
+                    "y": -5.0,
+                    "danger": 5
                 },
                 {
-                    "x": 73.0,
-                    "y": 13.0,
-                    "danger": 3
-                },
-                {
-                    "x": 39.0,
-                    "y": 9.0,
-                    "danger": 1
-                },
-                {
-                    "x": 71.0,
-                    "y": 8.0,
-                    "danger": 4
-                },
-                {
-                    "x": 33.0,
-                    "y": 13.0,
-                    "danger": 1
-                },
-                {
-                    "x": 62.0,
-                    "y": -24.0,
-                    "danger": 2
-                },
-                {
-                    "x": 68.0,
-                    "y": -2.0,
-                    "danger": 3
-                },
-                {
-                    "x": 81.0,
+                    "x": 80.0,
                     "y": 3.0,
                     "danger": 5
                 },
                 {
-                    "x": 68.0,
-                    "y": -21.0,
-                    "danger": 3
-                },
-                {
-                    "x": 50.0,
-                    "y": -9.0,
+                    "x": 34.0,
+                    "y": -35.0,
                     "danger": 1
                 },
                 {
-                    "x": 71.0,
-                    "y": 15.0,
-                    "danger": 3
-                },
-                {
-                    "x": 66.0,
-                    "y": 24.0,
-                    "danger": 2
-                },
-                {
-                    "x": 52.0,
-                    "y": 17.0,
-                    "danger": 1
-                },
-                {
-                    "x": 80.0,
-                    "y": -13.0,
-                    "danger": 4
-                },
-                {
-                    "x": 81.0,
-                    "y": -14.0,
-                    "danger": 4
-                },
-                {
-                    "x": 71.0,
-                    "y": 27.0,
-                    "danger": 2
-                },
-                {
-                    "x": 56.0,
-                    "y": 4.0,
-                    "danger": 2
-                },
-                {
-                    "x": 60.0,
-                    "y": 30.0,
-                    "danger": 1
-                },
-                {
-                    "x": 60.0,
-                    "y": -14.0,
-                    "danger": 2
-                },
-                {
-                    "x": 65.0,
-                    "y": -17.0,
-                    "danger": 3
-                },
-                {
-                    "x": 51.0,
-                    "y": -12.0,
-                    "danger": 2
-                },
-                {
-                    "x": 32.0,
-                    "y": -16.0,
-                    "danger": 1
-                },
-                {
-                    "x": 87.0,
-                    "y": 10.0,
-                    "danger": 4
-                },
-                {
-                    "x": 78.0,
+                    "x": 75.0,
                     "y": 0.0,
                     "danger": 4
                 },
                 {
-                    "x": 67.0,
-                    "y": 4.0,
+                    "x": 82.0,
+                    "y": -3.0,
+                    "danger": 5
+                },
+                {
+                    "x": 51.0,
+                    "y": -13.0,
+                    "danger": 1
+                },
+                {
+                    "x": 87.0,
+                    "y": 15.0,
+                    "danger": 4
+                },
+                {
+                    "x": 72.0,
+                    "y": -9.0,
+                    "danger": 4
+                },
+                {
+                    "x": 75.0,
+                    "y": -2.0,
+                    "danger": 4
+                },
+                {
+                    "x": 83.0,
+                    "y": 8.0,
+                    "danger": 4
+                },
+                {
+                    "x": 84.0,
+                    "y": 13.0,
+                    "danger": 4
+                },
+                {
+                    "x": 36.0,
+                    "y": -27.0,
+                    "danger": 1
+                },
+                {
+                    "x": 63.0,
+                    "y": -16.0,
+                    "danger": 2
+                },
+                {
+                    "x": 74.0,
+                    "y": 0.0,
+                    "danger": 4
+                },
+                {
+                    "x": 76.0,
+                    "y": 19.0,
                     "danger": 3
                 },
                 {
                     "x": 85.0,
-                    "y": 4.0,
+                    "y": 13.0,
+                    "danger": 4
+                },
+                {
+                    "x": 85.0,
+                    "y": -2.0,
+                    "danger": 5
+                },
+                {
+                    "x": 57.0,
+                    "y": -14.0,
+                    "danger": 2
+                },
+                {
+                    "x": 63.0,
+                    "y": -19.0,
+                    "danger": 2
+                },
+                {
+                    "x": 67.0,
+                    "y": 21.0,
+                    "danger": 2
+                },
+                {
+                    "x": 57.0,
+                    "y": 3.0,
+                    "danger": 2
+                },
+                {
+                    "x": 84.0,
+                    "y": -8.0,
                     "danger": 5
                 },
                 {
@@ -847,49 +1142,79 @@
                     "danger": 1
                 },
                 {
-                    "x": 75.0,
-                    "y": -20.0,
+                    "x": 36.0,
+                    "y": -22.0,
+                    "danger": 1
+                },
+                {
+                    "x": 82.0,
+                    "y": -4.0,
+                    "danger": 5
+                },
+                {
+                    "x": 43.0,
+                    "y": 13.0,
+                    "danger": 1
+                },
+                {
+                    "x": 81.0,
+                    "y": -1.0,
+                    "danger": 5
+                },
+                {
+                    "x": 79.0,
+                    "y": 3.0,
+                    "danger": 4
+                },
+                {
+                    "x": 84.0,
+                    "y": -5.0,
+                    "danger": 5
+                },
+                {
+                    "x": 47.0,
+                    "y": 0.0,
+                    "danger": 1
+                },
+                {
+                    "x": 40.0,
+                    "y": 3.0,
+                    "danger": 1
+                },
+                {
+                    "x": 69.0,
+                    "y": 0.0,
                     "danger": 3
                 },
                 {
                     "x": 82.0,
-                    "y": -3.0,
-                    "danger": 5
-                },
-                {
-                    "x": 28.0,
-                    "y": -21.0,
-                    "danger": 1
-                },
-                {
-                    "x": 77.0,
-                    "y": -3.0,
+                    "y": -13.0,
                     "danger": 4
-                },
-                {
-                    "x": 67.0,
-                    "y": -23.0,
-                    "danger": 2
                 },
                 {
                     "x": 73.0,
-                    "y": -10.0,
+                    "y": -4.0,
                     "danger": 4
                 },
                 {
-                    "x": 41.0,
-                    "y": 0.0,
-                    "danger": 1
+                    "x": 59.0,
+                    "y": -6.0,
+                    "danger": 2
                 },
                 {
-                    "x": 83.0,
-                    "y": 0.0,
+                    "x": 78.0,
+                    "y": 5.0,
+                    "danger": 4
+                },
+                {
+                    "x": 84.0,
+                    "y": 6.0,
                     "danger": 5
                 },
                 {
-                    "x": 81.0,
-                    "y": -17.0,
-                    "danger": 4
+                    "x": 89.0,
+                    "y": -20.0,
+                    "danger": 3
                 },
                 {
                     "x": 83.0,
@@ -897,63 +1222,88 @@
                     "danger": 5
                 },
                 {
-                    "x": 77.0,
-                    "y": 0.0,
+                    "x": 45.0,
+                    "y": -10.0,
+                    "danger": 1
+                },
+                {
+                    "x": 79.0,
+                    "y": -2.0,
                     "danger": 4
                 },
                 {
-                    "x": 73.0,
-                    "y": 17.0,
+                    "x": 70.0,
+                    "y": 11.0,
                     "danger": 3
                 },
                 {
+                    "x": 58.0,
+                    "y": 16.0,
+                    "danger": 2
+                },
+                {
                     "x": 74.0,
-                    "y": -1.0,
+                    "y": -9.0,
                     "danger": 4
                 },
                 {
-                    "x": 83.0,
-                    "y": 3.0,
+                    "x": 82.0,
+                    "y": -3.0,
                     "danger": 5
                 },
                 {
-                    "x": 84.0,
+                    "x": 85.0,
+                    "y": 5.0,
+                    "danger": 5
+                },
+                {
+                    "x": 49.0,
+                    "y": 8.0,
+                    "danger": 1
+                },
+                {
+                    "x": 81.0,
+                    "y": -1.0,
+                    "danger": 5
+                },
+                {
+                    "x": 56.0,
+                    "y": 20.0,
+                    "danger": 2
+                },
+                {
+                    "x": 82.0,
                     "y": 4.0,
                     "danger": 5
                 },
                 {
-                    "x": 83.0,
-                    "y": -7.0,
-                    "danger": 5
-                },
-                {
-                    "x": 83.0,
-                    "y": 3.0,
-                    "danger": 5
-                },
-                {
-                    "x": 44.0,
+                    "x": 48.0,
                     "y": -3.0,
                     "danger": 1
                 },
                 {
-                    "x": 54.0,
-                    "y": 6.0,
-                    "danger": 2
-                },
-                {
-                    "x": 47.0,
-                    "y": 20.0,
-                    "danger": 1
+                    "x": 78.0,
+                    "y": -6.0,
+                    "danger": 4
                 },
                 {
                     "x": 83.0,
-                    "y": -2.0,
+                    "y": 8.0,
+                    "danger": 4
+                },
+                {
+                    "x": 57.0,
+                    "y": 0.0,
+                    "danger": 2
+                },
+                {
+                    "x": 80.0,
+                    "y": 0.0,
                     "danger": 5
                 },
                 {
                     "x": 59.0,
-                    "y": -22.0,
+                    "y": -13.0,
                     "danger": 2
                 },
                 {
@@ -962,49 +1312,24 @@
                     "danger": 5
                 },
                 {
-                    "x": 86.0,
-                    "y": -5.0,
-                    "danger": 5
+                    "x": 81.0,
+                    "y": -6.0,
+                    "danger": 4
                 },
                 {
-                    "x": 64.0,
-                    "y": -3.0,
+                    "x": 66.0,
+                    "y": 2.0,
                     "danger": 3
                 },
                 {
-                    "x": 29.0,
-                    "y": 12.0,
+                    "x": 49.0,
+                    "y": -20.0,
                     "danger": 1
                 },
                 {
                     "x": 53.0,
-                    "y": 14.0,
+                    "y": 12.0,
                     "danger": 2
-                },
-                {
-                    "x": 60.0,
-                    "y": 25.0,
-                    "danger": 2
-                },
-                {
-                    "x": 71.0,
-                    "y": 4.0,
-                    "danger": 4
-                },
-                {
-                    "x": 59.0,
-                    "y": -25.0,
-                    "danger": 2
-                },
-                {
-                    "x": 62.0,
-                    "y": 1.0,
-                    "danger": 3
-                },
-                {
-                    "x": 81.0,
-                    "y": -2.0,
-                    "danger": 5
                 }
             ],
             "zoneTime": {
@@ -1019,73 +1344,73 @@
             },
             "penalties": [
                 {
-                    "player": "Will Cuylle",
+                    "player": "Matthew Tkachuk",
                     "taken": {
-                        "value": 13,
-                        "sampleSize": 31,
+                        "value": 17,
+                        "sampleSize": 32,
                         "confidence": "high"
                     },
                     "drawn": {
-                        "value": 8,
-                        "sampleSize": 31,
+                        "value": 15,
+                        "sampleSize": 32,
+                        "confidence": "high"
+                    },
+                    "period": {
+                        "value": "3rd",
+                        "sampleSize": 8,
+                        "confidence": "medium"
+                    }
+                },
+                {
+                    "player": "Brady Tkachuk",
+                    "taken": {
+                        "value": 17,
+                        "sampleSize": 32,
+                        "confidence": "high"
+                    },
+                    "drawn": {
+                        "value": 18,
+                        "sampleSize": 32,
+                        "confidence": "high"
+                    },
+                    "period": {
+                        "value": "2nd",
+                        "sampleSize": 8,
+                        "confidence": "medium"
+                    }
+                },
+                {
+                    "player": "Sam Bennett",
+                    "taken": {
+                        "value": 12,
+                        "sampleSize": 32,
+                        "confidence": "high"
+                    },
+                    "drawn": {
+                        "value": 11,
+                        "sampleSize": 32,
+                        "confidence": "high"
+                    },
+                    "period": {
+                        "value": "2nd",
+                        "sampleSize": 5,
+                        "confidence": "medium"
+                    }
+                },
+                {
+                    "player": "Garnet Hathaway",
+                    "taken": {
+                        "value": 11,
+                        "sampleSize": 26,
+                        "confidence": "high"
+                    },
+                    "drawn": {
+                        "value": 14,
+                        "sampleSize": 26,
                         "confidence": "high"
                     },
                     "period": {
                         "value": "1st",
-                        "sampleSize": 6,
-                        "confidence": "medium"
-                    }
-                },
-                {
-                    "player": "J.T. Miller",
-                    "taken": {
-                        "value": 12,
-                        "sampleSize": 31,
-                        "confidence": "high"
-                    },
-                    "drawn": {
-                        "value": 8,
-                        "sampleSize": 31,
-                        "confidence": "high"
-                    },
-                    "period": {
-                        "value": "2nd",
-                        "sampleSize": 5,
-                        "confidence": "medium"
-                    }
-                },
-                {
-                    "player": "Sean Durzi",
-                    "taken": {
-                        "value": 9,
-                        "sampleSize": 23,
-                        "confidence": "high"
-                    },
-                    "drawn": {
-                        "value": 6,
-                        "sampleSize": 23,
-                        "confidence": "high"
-                    },
-                    "period": {
-                        "value": "2nd",
-                        "sampleSize": 5,
-                        "confidence": "medium"
-                    }
-                },
-                {
-                    "player": "Braden Schneider",
-                    "taken": {
-                        "value": 8,
-                        "sampleSize": 31,
-                        "confidence": "high"
-                    },
-                    "drawn": {
-                        "value": 3,
-                        "sampleSize": 31,
-                        "confidence": "high"
-                    },
-                    "period": {
-                        "value": "2nd",
                         "sampleSize": 5,
                         "confidence": "medium"
                     }
@@ -1096,15 +1421,15 @@
         "faceoffs": null,
         "playerTargets": null,
         "goalie": {
-            "name": "Dylan Garand",
+            "name": "Jacob Markstrom",
             "zones": [
                 {
                     "label": "High Danger",
                     "x": 50,
                     "y": 50,
                     "stat": {
-                        "value": ".820",
-                        "sampleSize": 139,
+                        "value": ".863",
+                        "sampleSize": 146,
                         "confidence": "medium"
                     }
                 },
@@ -1113,8 +1438,8 @@
                     "x": 28,
                     "y": 28,
                     "stat": {
-                        "value": ".904",
-                        "sampleSize": 167,
+                        "value": ".899",
+                        "sampleSize": 148,
                         "confidence": "medium"
                     }
                 },
@@ -1123,108 +1448,108 @@
                     "x": 72,
                     "y": 28,
                     "stat": {
-                        "value": ".955",
-                        "sampleSize": 178,
+                        "value": ".946",
+                        "sampleSize": 166,
                         "confidence": "medium"
                     }
                 }
             ],
             "lastTen": [
                 {
-                    "label": "Nov 1",
-                    "value": 0.87
+                    "label": "Nov 10",
+                    "value": 0.974
                 },
                 {
-                    "label": "Nov 3",
-                    "value": 0.97
+                    "label": "Nov 14",
+                    "value": 0.96
                 },
                 {
-                    "label": "Nov 5",
-                    "value": 0.92
+                    "label": "Nov 17",
+                    "value": 0.765
                 },
                 {
-                    "label": "Nov 9",
-                    "value": 0.895
+                    "label": "Nov 21",
+                    "value": 0.842
                 },
                 {
-                    "label": "Nov 13",
-                    "value": 0.964
-                },
-                {
-                    "label": "Nov 22",
-                    "value": 0.9
+                    "label": "Nov 25",
+                    "value": 0.893
                 },
                 {
                     "label": "Nov 27",
-                    "value": 0.8
+                    "value": 0.923
                 },
                 {
-                    "label": "Dec 3",
+                    "label": "Dec 1",
                     "value": 0.88
                 },
                 {
-                    "label": "Dec 7",
-                    "value": 0.8
+                    "label": "Dec 3",
+                    "value": 0.966
                 },
                 {
                     "label": "Dec 8",
-                    "value": 0.86
+                    "value": 0.88
+                },
+                {
+                    "label": "Dec 10",
+                    "value": 1.0
                 }
             ],
             "shotTypes": [
                 {
                     "type": "Wrist",
                     "stat": {
-                        "value": ".917",
-                        "sampleSize": 206,
+                        "value": ".899",
+                        "sampleSize": 149,
                         "confidence": "medium"
                     }
                 },
                 {
                     "type": "Slap",
                     "stat": {
-                        "value": ".854",
-                        "sampleSize": 48,
+                        "value": ".920",
+                        "sampleSize": 50,
                         "confidence": "low"
                     }
                 },
                 {
                     "type": "Snap",
                     "stat": {
-                        "value": ".889",
-                        "sampleSize": 135,
+                        "value": ".897",
+                        "sampleSize": 175,
                         "confidence": "medium"
                     }
                 },
                 {
                     "type": "Tip",
                     "stat": {
-                        "value": ".906",
-                        "sampleSize": 32,
+                        "value": ".921",
+                        "sampleSize": 38,
                         "confidence": "low"
                     }
                 },
                 {
                     "type": "Deflected",
                     "stat": {
-                        "value": ".929",
-                        "sampleSize": 14,
+                        "value": "1.000",
+                        "sampleSize": 9,
                         "confidence": "low"
                     }
                 },
                 {
                     "type": "Backhand",
                     "stat": {
-                        "value": ".897",
-                        "sampleSize": 39,
+                        "value": ".900",
+                        "sampleSize": 30,
                         "confidence": "low"
                     }
                 },
                 {
                     "type": "Other",
                     "stat": {
-                        "value": ".800",
-                        "sampleSize": 10,
+                        "value": ".889",
+                        "sampleSize": 9,
                         "confidence": "low"
                     }
                 }
@@ -1236,39 +1561,39 @@
                 {
                     "state": "Leading",
                     "for": {
-                        "value": 46.8,
-                        "sampleSize": 538,
+                        "value": 50.7,
+                        "sampleSize": 446,
                         "confidence": "high"
                     },
                     "against": {
-                        "value": 64.3,
-                        "sampleSize": 538,
+                        "value": 59.4,
+                        "sampleSize": 446,
                         "confidence": "high"
                     }
                 },
                 {
                     "state": "Tied",
                     "for": {
-                        "value": 56.8,
-                        "sampleSize": 415,
+                        "value": 57.4,
+                        "sampleSize": 567,
                         "confidence": "high"
                     },
                     "against": {
-                        "value": 57.5,
-                        "sampleSize": 415,
+                        "value": 47.5,
+                        "sampleSize": 567,
                         "confidence": "high"
                     }
                 },
                 {
                     "state": "Trailing",
                     "for": {
-                        "value": 57.6,
-                        "sampleSize": 522,
+                        "value": 60.0,
+                        "sampleSize": 423,
                         "confidence": "high"
                     },
                     "against": {
-                        "value": 52.7,
-                        "sampleSize": 522,
+                        "value": 47.1,
+                        "sampleSize": 423,
                         "confidence": "high"
                     }
                 }
@@ -1277,39 +1602,39 @@
                 {
                     "period": "1st",
                     "for": {
-                        "value": 23,
-                        "sampleSize": 31,
+                        "value": 29,
+                        "sampleSize": 32,
                         "confidence": "high"
                     },
                     "against": {
-                        "value": 24,
-                        "sampleSize": 31,
+                        "value": 30,
+                        "sampleSize": 32,
                         "confidence": "high"
                     }
                 },
                 {
                     "period": "2nd",
                     "for": {
-                        "value": 38,
-                        "sampleSize": 31,
+                        "value": 36,
+                        "sampleSize": 32,
                         "confidence": "high"
                     },
                     "against": {
-                        "value": 38,
-                        "sampleSize": 31,
+                        "value": 30,
+                        "sampleSize": 32,
                         "confidence": "high"
                     }
                 },
                 {
                     "period": "3rd",
                     "for": {
-                        "value": 26,
-                        "sampleSize": 31,
+                        "value": 37,
+                        "sampleSize": 32,
                         "confidence": "high"
                     },
                     "against": {
-                        "value": 33,
-                        "sampleSize": 31,
+                        "value": 26,
+                        "sampleSize": 32,
                         "confidence": "high"
                     }
                 }

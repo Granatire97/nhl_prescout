@@ -2,7 +2,7 @@ import json
 import duckdb
 from pathlib import Path
 from typing import Any
-from datetime import UTC, datetime, timezone
+from datetime import datetime, timezone
 from pipeline.endpoints import DB_PATH, SCHEMA_PATH, REPORT_JSON, GAME_JSON
 from jsonschema import Draft7Validator
 from zoneinfo import ZoneInfo
@@ -1397,12 +1397,9 @@ def validation(report: dict):
         details = "\n".join(f"{e.json_path}: {e.message}" for e in errors)
         raise ValueError(f"Pre-scout JSON failed schema validation:\n{details}")
 
-if __name__ == "__main__":
+def write_report(team: str) -> dict:
     # Assemble final JSON structure
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--team", default="DET")
-    args = parser.parse_args()
-    reports = build_report(DB_PATH, args.team)
+    reports = build_report(DB_PATH, team)
     validation(reports)
 
     latest_path = Path(REPORT_JSON)
@@ -1419,4 +1416,20 @@ if __name__ == "__main__":
     with game_path.open("w", encoding="utf-8") as f:
         json.dump(reports, f, indent=4)
 
-    print(json.dumps(reports, indent=2))
+    #print(json.dumps(reports, indent=2))
+
+    output = {}
+    output["opponent"] = reports["meta"]["opponent"]
+    output["gameDate"] = reports["meta"]["gameDate"]
+    output["filename"] = game_path_file
+    output["dataThroughDate"] = reports["meta"]["dataThroughDate"]
+
+    return output
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--team", default="DET")
+    args = parser.parse_args()
+
+    result = write_report(team=args.team)
+    print(f"Generated report for {args.team}: {json.dumps(result, indent=2)}")
