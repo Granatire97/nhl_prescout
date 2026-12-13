@@ -1,0 +1,1397 @@
+{
+    "meta": {
+        "schemaVersion": "1.0.0",
+        "team": "DET",
+        "opponent": "LAK",
+        "gameDate": "2026-12-16T00:30:00Z",
+        "homeAway": "home",
+        "dataThroughDate": "2026-12-13",
+        "generatedAt": "2026-12-13T23:18:48.691877+00:00"
+    },
+    "coach": {
+        "summary": {
+            "record": {
+                "value": "13-15-2",
+                "sampleSize": 30,
+                "confidence": "high"
+            },
+            "lastTen": {
+                "value": "6-4-0",
+                "sampleSize": 10,
+                "confidence": "high"
+            },
+            "restDays": {
+                "value": 2,
+                "sampleSize": 30,
+                "confidence": "high"
+            },
+            "backToBack": {
+                "value": false,
+                "sampleSize": 30,
+                "confidence": "high"
+            },
+            "keys": [],
+            "videoChecks": [],
+            "forwardLines": [
+                [
+                    {
+                        "name": "Alex Laferriere",
+                        "position": "R",
+                        "toi": {
+                            "value": "20:30",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        },
+                        "trend": {
+                            "value": "flat",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        }
+                    },
+                    {
+                        "name": "Adrian Kempe",
+                        "position": "R",
+                        "toi": {
+                            "value": "18:41",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        },
+                        "trend": {
+                            "value": "flat",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        }
+                    },
+                    {
+                        "name": "Artemi Panarin",
+                        "position": "L",
+                        "toi": {
+                            "value": "19:20",
+                            "sampleSize": 9,
+                            "confidence": "medium"
+                        },
+                        "trend": {
+                            "value": "flat",
+                            "sampleSize": 9,
+                            "confidence": "medium"
+                        }
+                    }
+                ],
+                [
+                    {
+                        "name": "Mats Zuccarello",
+                        "position": "R",
+                        "toi": {
+                            "value": "16:33",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        },
+                        "trend": {
+                            "value": "flat",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        }
+                    },
+                    {
+                        "name": "Kevin Fiala",
+                        "position": "L",
+                        "toi": {
+                            "value": "16:05",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        },
+                        "trend": {
+                            "value": "up",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        }
+                    },
+                    {
+                        "name": "Quinton Byfield",
+                        "position": "R",
+                        "toi": {
+                            "value": "20:09",
+                            "sampleSize": 8,
+                            "confidence": "medium"
+                        },
+                        "trend": {
+                            "value": "down",
+                            "sampleSize": 8,
+                            "confidence": "medium"
+                        }
+                    }
+                ],
+                [
+                    {
+                        "name": "Trevor Moore",
+                        "position": "L",
+                        "toi": {
+                            "value": "13:54",
+                            "sampleSize": 9,
+                            "confidence": "medium"
+                        },
+                        "trend": {
+                            "value": "down",
+                            "sampleSize": 9,
+                            "confidence": "medium"
+                        }
+                    },
+                    {
+                        "name": "Erik Haula",
+                        "position": "L",
+                        "toi": {
+                            "value": "15:43",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        },
+                        "trend": {
+                            "value": "down",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        }
+                    },
+                    {
+                        "name": "Joel Armia",
+                        "position": "R",
+                        "toi": {
+                            "value": "12:57",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        },
+                        "trend": {
+                            "value": "flat",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        }
+                    }
+                ],
+                [
+                    {
+                        "name": "Corey Perry",
+                        "position": "R",
+                        "toi": {
+                            "value": "8:51",
+                            "sampleSize": 7,
+                            "confidence": "medium"
+                        },
+                        "trend": {
+                            "value": "flat",
+                            "sampleSize": 7,
+                            "confidence": "medium"
+                        }
+                    },
+                    {
+                        "name": "Alex Turcotte",
+                        "position": "C",
+                        "toi": {
+                            "value": "8:27",
+                            "sampleSize": 7,
+                            "confidence": "medium"
+                        },
+                        "trend": {
+                            "value": "up",
+                            "sampleSize": 7,
+                            "confidence": "medium"
+                        }
+                    },
+                    {
+                        "name": "Andre Lee",
+                        "position": "L",
+                        "toi": {
+                            "value": "10:49",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        },
+                        "trend": {
+                            "value": "flat",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        }
+                    }
+                ]
+            ],
+            "defensePairs": [
+                [
+                    {
+                        "name": "Drew Doughty",
+                        "position": "D",
+                        "toi": {
+                            "value": "22:45",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        },
+                        "trend": {
+                            "value": "flat",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        }
+                    },
+                    {
+                        "name": "Mikey Anderson",
+                        "position": "D",
+                        "toi": {
+                            "value": "22:08",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        },
+                        "trend": {
+                            "value": "down",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        }
+                    }
+                ],
+                [
+                    {
+                        "name": "Brian Dumoulin",
+                        "position": "D",
+                        "toi": {
+                            "value": "18:07",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        },
+                        "trend": {
+                            "value": "down",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        }
+                    },
+                    {
+                        "name": "Brandt Clarke",
+                        "position": "D",
+                        "toi": {
+                            "value": "21:23",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        },
+                        "trend": {
+                            "value": "flat",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        }
+                    }
+                ],
+                [
+                    {
+                        "name": "Joel Edmundson",
+                        "position": "D",
+                        "toi": {
+                            "value": "16:28",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        },
+                        "trend": {
+                            "value": "flat",
+                            "sampleSize": 10,
+                            "confidence": "high"
+                        }
+                    },
+                    {
+                        "name": "Cody Ceci",
+                        "position": "D",
+                        "toi": {
+                            "value": "14:57",
+                            "sampleSize": 8,
+                            "confidence": "medium"
+                        },
+                        "trend": {
+                            "value": "flat",
+                            "sampleSize": 8,
+                            "confidence": "medium"
+                        }
+                    }
+                ]
+            ],
+            "goalie": {
+                "name": "Anton Forsberg",
+                "savePct": {
+                    "value": ".904",
+                    "sampleSize": 314,
+                    "confidence": "high"
+                },
+                "lastTenSavePct": {
+                    "value": ".911",
+                    "sampleSize": 280,
+                    "confidence": "medium"
+                },
+                "startConfidence": {
+                    "value": "Uncertain",
+                    "sampleSize": 11,
+                    "confidence": "high",
+                    "isEstimate": true
+                }
+            },
+            "powerPlay": {
+                "value": "23.9%",
+                "sampleSize": 30,
+                "confidence": "high"
+            },
+            "powerPlayRank": {
+                "value": "10th",
+                "sampleSize": 32,
+                "confidence": "high"
+            },
+            "penaltyKill": {
+                "value": "72.3%",
+                "sampleSize": 30,
+                "confidence": "high"
+            },
+            "penaltyKillRank": {
+                "value": "28th",
+                "sampleSize": 32,
+                "confidence": "high"
+            }
+        },
+        "specialTeams": {
+            "powerPlayUnits": [
+                {
+                    "name": "PP Unit 1",
+                    "players": [
+                        "Adrian Kempe",
+                        "Artemi Panarin",
+                        "Quinton Byfield",
+                        "Alex Laferriere",
+                        "Brandt Clarke"
+                    ]
+                },
+                {
+                    "name": "PP Unit 2",
+                    "players": [
+                        "Drew Doughty",
+                        "Erik Haula",
+                        "Mats Zuccarello",
+                        "Joel Armia",
+                        "Kevin Fiala"
+                    ]
+                }
+            ],
+            "shotMap": [
+                {
+                    "x": 72.0,
+                    "y": 13.0,
+                    "danger": 3
+                },
+                {
+                    "x": 81.0,
+                    "y": 3.0,
+                    "danger": 5
+                },
+                {
+                    "x": 39.0,
+                    "y": 18.0,
+                    "danger": 1
+                },
+                {
+                    "x": 85.0,
+                    "y": -10.0,
+                    "danger": 4
+                },
+                {
+                    "x": 66.0,
+                    "y": 22.0,
+                    "danger": 2
+                },
+                {
+                    "x": 61.0,
+                    "y": -3.0,
+                    "danger": 3
+                },
+                {
+                    "x": 73.0,
+                    "y": -24.0,
+                    "danger": 3
+                },
+                {
+                    "x": 65.0,
+                    "y": 21.0,
+                    "danger": 2
+                },
+                {
+                    "x": 85.0,
+                    "y": 6.0,
+                    "danger": 5
+                },
+                {
+                    "x": 81.0,
+                    "y": -2.0,
+                    "danger": 5
+                },
+                {
+                    "x": 81.0,
+                    "y": -2.0,
+                    "danger": 5
+                },
+                {
+                    "x": 37.0,
+                    "y": 19.0,
+                    "danger": 1
+                },
+                {
+                    "x": 38.0,
+                    "y": -13.0,
+                    "danger": 1
+                },
+                {
+                    "x": 70.0,
+                    "y": -16.0,
+                    "danger": 3
+                },
+                {
+                    "x": 62.0,
+                    "y": -1.0,
+                    "danger": 3
+                },
+                {
+                    "x": 62.0,
+                    "y": 6.0,
+                    "danger": 3
+                },
+                {
+                    "x": 86.0,
+                    "y": 5.0,
+                    "danger": 5
+                },
+                {
+                    "x": 77.0,
+                    "y": 1.0,
+                    "danger": 4
+                },
+                {
+                    "x": 78.0,
+                    "y": 1.0,
+                    "danger": 4
+                },
+                {
+                    "x": 86.0,
+                    "y": 3.0,
+                    "danger": 5
+                },
+                {
+                    "x": 86.0,
+                    "y": 4.0,
+                    "danger": 5
+                },
+                {
+                    "x": 85.0,
+                    "y": 4.0,
+                    "danger": 5
+                },
+                {
+                    "x": 70.0,
+                    "y": -12.0,
+                    "danger": 3
+                },
+                {
+                    "x": 60.0,
+                    "y": 28.0,
+                    "danger": 1
+                },
+                {
+                    "x": 76.0,
+                    "y": 2.0,
+                    "danger": 4
+                },
+                {
+                    "x": 82.0,
+                    "y": 4.0,
+                    "danger": 5
+                },
+                {
+                    "x": 63.0,
+                    "y": 16.0,
+                    "danger": 2
+                },
+                {
+                    "x": 65.0,
+                    "y": -22.0,
+                    "danger": 2
+                },
+                {
+                    "x": 82.0,
+                    "y": 0.0,
+                    "danger": 5
+                },
+                {
+                    "x": 81.0,
+                    "y": -2.0,
+                    "danger": 5
+                },
+                {
+                    "x": 66.0,
+                    "y": -16.0,
+                    "danger": 3
+                },
+                {
+                    "x": 81.0,
+                    "y": 0.0,
+                    "danger": 5
+                },
+                {
+                    "x": 53.0,
+                    "y": -22.0,
+                    "danger": 1
+                },
+                {
+                    "x": 51.0,
+                    "y": -21.0,
+                    "danger": 1
+                },
+                {
+                    "x": 29.0,
+                    "y": 1.0,
+                    "danger": 1
+                },
+                {
+                    "x": 82.0,
+                    "y": -4.0,
+                    "danger": 5
+                },
+                {
+                    "x": 71.0,
+                    "y": 13.0,
+                    "danger": 3
+                },
+                {
+                    "x": 76.0,
+                    "y": 23.0,
+                    "danger": 3
+                },
+                {
+                    "x": 59.0,
+                    "y": -19.0,
+                    "danger": 2
+                },
+                {
+                    "x": 74.0,
+                    "y": -26.0,
+                    "danger": 2
+                },
+                {
+                    "x": 78.0,
+                    "y": -12.0,
+                    "danger": 4
+                },
+                {
+                    "x": 66.0,
+                    "y": 16.0,
+                    "danger": 3
+                },
+                {
+                    "x": 69.0,
+                    "y": -18.0,
+                    "danger": 3
+                },
+                {
+                    "x": 55.0,
+                    "y": 16.0,
+                    "danger": 2
+                },
+                {
+                    "x": 82.0,
+                    "y": -2.0,
+                    "danger": 5
+                },
+                {
+                    "x": 60.0,
+                    "y": 30.0,
+                    "danger": 1
+                },
+                {
+                    "x": 79.0,
+                    "y": 10.0,
+                    "danger": 4
+                },
+                {
+                    "x": 33.0,
+                    "y": -37.0,
+                    "danger": 1
+                },
+                {
+                    "x": 71.0,
+                    "y": -9.0,
+                    "danger": 3
+                },
+                {
+                    "x": 63.0,
+                    "y": -20.0,
+                    "danger": 2
+                },
+                {
+                    "x": 80.0,
+                    "y": 3.0,
+                    "danger": 5
+                },
+                {
+                    "x": 60.0,
+                    "y": -13.0,
+                    "danger": 2
+                },
+                {
+                    "x": 76.0,
+                    "y": -7.0,
+                    "danger": 4
+                },
+                {
+                    "x": 76.0,
+                    "y": -14.0,
+                    "danger": 4
+                },
+                {
+                    "x": 77.0,
+                    "y": -1.0,
+                    "danger": 4
+                },
+                {
+                    "x": 77.0,
+                    "y": -3.0,
+                    "danger": 4
+                },
+                {
+                    "x": 58.0,
+                    "y": -15.0,
+                    "danger": 2
+                },
+                {
+                    "x": 84.0,
+                    "y": -7.0,
+                    "danger": 5
+                },
+                {
+                    "x": 57.0,
+                    "y": 25.0,
+                    "danger": 1
+                },
+                {
+                    "x": 54.0,
+                    "y": -29.0,
+                    "danger": 1
+                },
+                {
+                    "x": 45.0,
+                    "y": -7.0,
+                    "danger": 1
+                },
+                {
+                    "x": 38.0,
+                    "y": -17.0,
+                    "danger": 1
+                },
+                {
+                    "x": 69.0,
+                    "y": -1.0,
+                    "danger": 3
+                },
+                {
+                    "x": 80.0,
+                    "y": 1.0,
+                    "danger": 5
+                },
+                {
+                    "x": 88.0,
+                    "y": -6.0,
+                    "danger": 5
+                },
+                {
+                    "x": 50.0,
+                    "y": 21.0,
+                    "danger": 1
+                },
+                {
+                    "x": 63.0,
+                    "y": -9.0,
+                    "danger": 3
+                },
+                {
+                    "x": 87.0,
+                    "y": 7.0,
+                    "danger": 5
+                },
+                {
+                    "x": 58.0,
+                    "y": -2.0,
+                    "danger": 2
+                },
+                {
+                    "x": 75.0,
+                    "y": 26.0,
+                    "danger": 3
+                },
+                {
+                    "x": 75.0,
+                    "y": -23.0,
+                    "danger": 3
+                },
+                {
+                    "x": 79.0,
+                    "y": 4.0,
+                    "danger": 4
+                },
+                {
+                    "x": 81.0,
+                    "y": 0.0,
+                    "danger": 5
+                },
+                {
+                    "x": 34.0,
+                    "y": -2.0,
+                    "danger": 1
+                },
+                {
+                    "x": 81.0,
+                    "y": -3.0,
+                    "danger": 5
+                },
+                {
+                    "x": 87.0,
+                    "y": 24.0,
+                    "danger": 3
+                },
+                {
+                    "x": 85.0,
+                    "y": -10.0,
+                    "danger": 4
+                },
+                {
+                    "x": 84.0,
+                    "y": 0.0,
+                    "danger": 5
+                },
+                {
+                    "x": 62.0,
+                    "y": 16.0,
+                    "danger": 2
+                },
+                {
+                    "x": 69.0,
+                    "y": -29.0,
+                    "danger": 2
+                },
+                {
+                    "x": 42.0,
+                    "y": -2.0,
+                    "danger": 1
+                },
+                {
+                    "x": 44.0,
+                    "y": -19.0,
+                    "danger": 1
+                },
+                {
+                    "x": 63.0,
+                    "y": 9.0,
+                    "danger": 3
+                },
+                {
+                    "x": 75.0,
+                    "y": -15.0,
+                    "danger": 3
+                },
+                {
+                    "x": 68.0,
+                    "y": -6.0,
+                    "danger": 3
+                },
+                {
+                    "x": 62.0,
+                    "y": -20.0,
+                    "danger": 2
+                },
+                {
+                    "x": 70.0,
+                    "y": 4.0,
+                    "danger": 4
+                },
+                {
+                    "x": 76.0,
+                    "y": -5.0,
+                    "danger": 4
+                },
+                {
+                    "x": 79.0,
+                    "y": -7.0,
+                    "danger": 4
+                },
+                {
+                    "x": 47.0,
+                    "y": -15.0,
+                    "danger": 1
+                },
+                {
+                    "x": 64.0,
+                    "y": -12.0,
+                    "danger": 3
+                },
+                {
+                    "x": 79.0,
+                    "y": 4.0,
+                    "danger": 4
+                },
+                {
+                    "x": 68.0,
+                    "y": 16.0,
+                    "danger": 3
+                },
+                {
+                    "x": 69.0,
+                    "y": 0.0,
+                    "danger": 3
+                },
+                {
+                    "x": 44.0,
+                    "y": 9.0,
+                    "danger": 1
+                },
+                {
+                    "x": 32.0,
+                    "y": -18.0,
+                    "danger": 1
+                },
+                {
+                    "x": 70.0,
+                    "y": -24.0,
+                    "danger": 2
+                },
+                {
+                    "x": 61.0,
+                    "y": -19.0,
+                    "danger": 2
+                },
+                {
+                    "x": 57.0,
+                    "y": 20.0,
+                    "danger": 2
+                },
+                {
+                    "x": 66.0,
+                    "y": 20.0,
+                    "danger": 2
+                },
+                {
+                    "x": 62.0,
+                    "y": -20.0,
+                    "danger": 2
+                },
+                {
+                    "x": 30.0,
+                    "y": 21.0,
+                    "danger": 1
+                },
+                {
+                    "x": 80.0,
+                    "y": -1.0,
+                    "danger": 5
+                },
+                {
+                    "x": 81.0,
+                    "y": 0.0,
+                    "danger": 5
+                },
+                {
+                    "x": 78.0,
+                    "y": -24.0,
+                    "danger": 3
+                },
+                {
+                    "x": 74.0,
+                    "y": 21.0,
+                    "danger": 3
+                },
+                {
+                    "x": 79.0,
+                    "y": -18.0,
+                    "danger": 3
+                },
+                {
+                    "x": 83.0,
+                    "y": 5.0,
+                    "danger": 5
+                },
+                {
+                    "x": 79.0,
+                    "y": 0.0,
+                    "danger": 4
+                },
+                {
+                    "x": 55.0,
+                    "y": 26.0,
+                    "danger": 1
+                },
+                {
+                    "x": 70.0,
+                    "y": -15.0,
+                    "danger": 3
+                },
+                {
+                    "x": 71.0,
+                    "y": -22.0,
+                    "danger": 3
+                },
+                {
+                    "x": 82.0,
+                    "y": 0.0,
+                    "danger": 5
+                },
+                {
+                    "x": 59.0,
+                    "y": 30.0,
+                    "danger": 1
+                },
+                {
+                    "x": 83.0,
+                    "y": 2.0,
+                    "danger": 5
+                },
+                {
+                    "x": 62.0,
+                    "y": 13.0,
+                    "danger": 3
+                },
+                {
+                    "x": 71.0,
+                    "y": 1.0,
+                    "danger": 4
+                },
+                {
+                    "x": 44.0,
+                    "y": -1.0,
+                    "danger": 1
+                },
+                {
+                    "x": 77.0,
+                    "y": 5.0,
+                    "danger": 4
+                },
+                {
+                    "x": 45.0,
+                    "y": -22.0,
+                    "danger": 1
+                },
+                {
+                    "x": 79.0,
+                    "y": 19.0,
+                    "danger": 3
+                },
+                {
+                    "x": 53.0,
+                    "y": -7.0,
+                    "danger": 2
+                },
+                {
+                    "x": 52.0,
+                    "y": -5.0,
+                    "danger": 2
+                },
+                {
+                    "x": 84.0,
+                    "y": -13.0,
+                    "danger": 4
+                },
+                {
+                    "x": 83.0,
+                    "y": 1.0,
+                    "danger": 5
+                },
+                {
+                    "x": 58.0,
+                    "y": -28.0,
+                    "danger": 1
+                },
+                {
+                    "x": 84.0,
+                    "y": 4.0,
+                    "danger": 5
+                },
+                {
+                    "x": 74.0,
+                    "y": 3.0,
+                    "danger": 4
+                },
+                {
+                    "x": 40.0,
+                    "y": -36.0,
+                    "danger": 1
+                },
+                {
+                    "x": 52.0,
+                    "y": 15.0,
+                    "danger": 2
+                },
+                {
+                    "x": 78.0,
+                    "y": 4.0,
+                    "danger": 4
+                },
+                {
+                    "x": 83.0,
+                    "y": -8.0,
+                    "danger": 4
+                },
+                {
+                    "x": 81.0,
+                    "y": 2.0,
+                    "danger": 5
+                },
+                {
+                    "x": 80.0,
+                    "y": 0.0,
+                    "danger": 5
+                },
+                {
+                    "x": 80.0,
+                    "y": -1.0,
+                    "danger": 5
+                },
+                {
+                    "x": 83.0,
+                    "y": -8.0,
+                    "danger": 4
+                },
+                {
+                    "x": 81.0,
+                    "y": 0.0,
+                    "danger": 5
+                },
+                {
+                    "x": 82.0,
+                    "y": -2.0,
+                    "danger": 5
+                },
+                {
+                    "x": 84.0,
+                    "y": -7.0,
+                    "danger": 5
+                },
+                {
+                    "x": 83.0,
+                    "y": -6.0,
+                    "danger": 5
+                }
+            ],
+            "zoneTime": {
+                "value": "n/a",
+                "sampleSize": 0,
+                "confidence": "low"
+            },
+            "leagueZoneTime": {
+                "value": "n/a",
+                "sampleSize": 0,
+                "confidence": "low"
+            },
+            "penalties": [
+                {
+                    "player": "Adrian Kempe",
+                    "taken": {
+                        "value": 15,
+                        "sampleSize": 29,
+                        "confidence": "high"
+                    },
+                    "drawn": {
+                        "value": 12,
+                        "sampleSize": 29,
+                        "confidence": "high"
+                    },
+                    "period": {
+                        "value": "1st",
+                        "sampleSize": 9,
+                        "confidence": "medium"
+                    }
+                },
+                {
+                    "player": "Drew Doughty",
+                    "taken": {
+                        "value": 12,
+                        "sampleSize": 29,
+                        "confidence": "high"
+                    },
+                    "drawn": {
+                        "value": 2,
+                        "sampleSize": 29,
+                        "confidence": "high"
+                    },
+                    "period": {
+                        "value": "2nd",
+                        "sampleSize": 5,
+                        "confidence": "medium"
+                    }
+                },
+                {
+                    "player": "Brandt Clarke",
+                    "taken": {
+                        "value": 10,
+                        "sampleSize": 30,
+                        "confidence": "high"
+                    },
+                    "drawn": {
+                        "value": 11,
+                        "sampleSize": 30,
+                        "confidence": "high"
+                    },
+                    "period": {
+                        "value": "2nd",
+                        "sampleSize": 4,
+                        "confidence": "low"
+                    }
+                },
+                {
+                    "player": "Brian Dumoulin",
+                    "taken": {
+                        "value": 9,
+                        "sampleSize": 30,
+                        "confidence": "high"
+                    },
+                    "drawn": {
+                        "value": 3,
+                        "sampleSize": 30,
+                        "confidence": "high"
+                    },
+                    "period": {
+                        "value": "2nd",
+                        "sampleSize": 4,
+                        "confidence": "low"
+                    }
+                }
+            ],
+            "videoChecks": []
+        },
+        "faceoffs": null,
+        "playerTargets": null,
+        "goalie": {
+            "name": "Anton Forsberg",
+            "zones": [
+                {
+                    "label": "High Danger",
+                    "x": 50,
+                    "y": 50,
+                    "stat": {
+                        "value": ".865",
+                        "sampleSize": 96,
+                        "confidence": "low"
+                    }
+                },
+                {
+                    "label": "Mid",
+                    "x": 28,
+                    "y": 28,
+                    "stat": {
+                        "value": ".871",
+                        "sampleSize": 116,
+                        "confidence": "medium"
+                    }
+                },
+                {
+                    "label": "Long",
+                    "x": 72,
+                    "y": 28,
+                    "stat": {
+                        "value": ".980",
+                        "sampleSize": 102,
+                        "confidence": "medium"
+                    }
+                }
+            ],
+            "lastTen": [
+                {
+                    "label": "Oct 17",
+                    "value": 0.923
+                },
+                {
+                    "label": "Oct 24",
+                    "value": 0.92
+                },
+                {
+                    "label": "Oct 27",
+                    "value": 0.926
+                },
+                {
+                    "label": "Oct 31",
+                    "value": 0.903
+                },
+                {
+                    "label": "Nov 10",
+                    "value": 0.931
+                },
+                {
+                    "label": "Nov 14",
+                    "value": 0.913
+                },
+                {
+                    "label": "Nov 21",
+                    "value": 0.857
+                },
+                {
+                    "label": "Nov 28",
+                    "value": 0.886
+                },
+                {
+                    "label": "Dec 5",
+                    "value": 0.958
+                },
+                {
+                    "label": "Dec 12",
+                    "value": 0.906
+                }
+            ],
+            "shotTypes": [
+                {
+                    "type": "Wrist",
+                    "stat": {
+                        "value": ".920",
+                        "sampleSize": 187,
+                        "confidence": "medium"
+                    }
+                },
+                {
+                    "type": "Slap",
+                    "stat": {
+                        "value": ".931",
+                        "sampleSize": 29,
+                        "confidence": "low"
+                    }
+                },
+                {
+                    "type": "Snap",
+                    "stat": {
+                        "value": ".796",
+                        "sampleSize": 49,
+                        "confidence": "low"
+                    }
+                },
+                {
+                    "type": "Tip",
+                    "stat": {
+                        "value": ".941",
+                        "sampleSize": 17,
+                        "confidence": "low"
+                    }
+                },
+                {
+                    "type": "Deflected",
+                    "stat": {
+                        "value": "1.000",
+                        "sampleSize": 5,
+                        "confidence": "low"
+                    }
+                },
+                {
+                    "type": "Backhand",
+                    "stat": {
+                        "value": ".900",
+                        "sampleSize": 20,
+                        "confidence": "low"
+                    }
+                },
+                {
+                    "type": "Other",
+                    "stat": {
+                        "value": "1.000",
+                        "sampleSize": 7,
+                        "confidence": "low"
+                    }
+                }
+            ],
+            "videoChecks": []
+        },
+        "gameState": {
+            "shotRates": [
+                {
+                    "state": "Leading",
+                    "for": {
+                        "value": 48.1,
+                        "sampleSize": 451,
+                        "confidence": "high"
+                    },
+                    "against": {
+                        "value": 68.6,
+                        "sampleSize": 451,
+                        "confidence": "high"
+                    }
+                },
+                {
+                    "state": "Tied",
+                    "for": {
+                        "value": 51.9,
+                        "sampleSize": 520,
+                        "confidence": "high"
+                    },
+                    "against": {
+                        "value": 62.3,
+                        "sampleSize": 520,
+                        "confidence": "high"
+                    }
+                },
+                {
+                    "state": "Trailing",
+                    "for": {
+                        "value": 67.7,
+                        "sampleSize": 466,
+                        "confidence": "high"
+                    },
+                    "against": {
+                        "value": 46.3,
+                        "sampleSize": 466,
+                        "confidence": "high"
+                    }
+                }
+            ],
+            "goalsByPeriod": [
+                {
+                    "period": "1st",
+                    "for": {
+                        "value": 29,
+                        "sampleSize": 30,
+                        "confidence": "high"
+                    },
+                    "against": {
+                        "value": 26,
+                        "sampleSize": 30,
+                        "confidence": "high"
+                    }
+                },
+                {
+                    "period": "2nd",
+                    "for": {
+                        "value": 35,
+                        "sampleSize": 30,
+                        "confidence": "high"
+                    },
+                    "against": {
+                        "value": 29,
+                        "sampleSize": 30,
+                        "confidence": "high"
+                    }
+                },
+                {
+                    "period": "3rd",
+                    "for": {
+                        "value": 23,
+                        "sampleSize": 30,
+                        "confidence": "high"
+                    },
+                    "against": {
+                        "value": 41,
+                        "sampleSize": 30,
+                        "confidence": "high"
+                    }
+                }
+            ],
+            "emptyNetPull": {
+                "value": "n/a",
+                "sampleSize": 0,
+                "confidence": "low"
+            },
+            "leagueEmptyNetPull": {
+                "value": "n/a",
+                "sampleSize": 0,
+                "confidence": "low"
+            },
+            "videoChecks": []
+        }
+    },
+    "gm": {
+        "summary": null,
+        "players": null,
+        "rosterChanges": null,
+        "headToHead": null,
+        "standings": null
+    }
+}

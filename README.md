@@ -290,6 +290,35 @@ ops:
 
 **Turn it off.** Toggle `daily_job_schedule` off under **Automation**. The schedule is defined with `default_status=RUNNING`, so it turns back on when Dagster restarts unless you change that.
 
+### Monitoring
+
+dbt tests already run as Dagster asset checks (about 180 of them). Three more checks in `pipeline/checks.py` cover what dbt can't see, and a sensor posts to Discord when a run fails.
+
+| Check             | Asset                              | Severity        | Fails when                                                                                                                                |
+| ----------------- | ---------------------------------- | --------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `freshness_check` | `warehouse.fct_team_games`         | ERROR, blocking | The latest completed game in the schedule is more than 2 days newer than the latest game in the warehouse                                 |
+| `shift_coverage`  | `ingest.manifest_games`            | WARN            | More than 10% of completed games in the last 7 days have usable play-by-play but no usable shifts (game ids listed in the check metadata) |
+| `row_count`       | `warehouse.fct_team_game_strength` | ERROR           | Any played team-game does not have exactly 4 rows (ALL, 5v5, PP, PK)                                                                      |
+
+`freshness_check` is blocking: if it fails, `report_asset` does not run, so a stale warehouse never produces a new report. The last good `latest.json` stays in place.
+
+**Failure alerts.** `discord_alert` in `pipeline/sensors.py` runs whenever a run fails, including a failed blocking check, and posts the job name, run id and error to a Discord channel. It is on by default.
+
+Set up the webhook once:
+
+1. In Discord, open **Server Settings → Integrations → Webhooks → New Webhook**, choose a channel and copy the URL.
+2. Add it to `~/.zshrc` (never to the repo):
+
+   ```bash
+   export ALERT_WEBHOOK_URL="https://discord.com/api/webhooks/..."
+   ```
+
+3. Run `source ~/.zshrc`, then start Dagster from that terminal.
+
+If the variable is missing, the sensor logs a warning and sends nothing.
+
+**Send a test alert.** Add `raise Exception("test alert")` as the first line inside `report_asset`, restart Dagster and run `all_assets_job`. A message should arrive within about 30 seconds. Remove the line afterwards.
+
 ### Front end
 
 ```bash

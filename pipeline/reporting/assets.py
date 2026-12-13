@@ -9,6 +9,7 @@ class TeamConfig(dg.Config):
 # Reports Asset
 @dg.asset(deps=[nhl_prescout_dbt_assets])
 def report_asset(context: dg.AssetExecutionContext, config: TeamConfig) -> dg.MaterializeResult:
+
     context.log.info(f"Generating prescout report for team: {config.team}")
     results = write_report(config.team)
 
