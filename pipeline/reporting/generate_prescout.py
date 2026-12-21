@@ -3,10 +3,42 @@ import duckdb
 from pathlib import Path
 from typing import Any
 from datetime import datetime, timezone
-from pipeline.endpoints import DB_PATH, SCHEMA_PATH, REPORT_JSON, GAME_JSON
+from pipeline.endpoints import DB_PATH, SCHEMA_PATH, REPORT_JSON, ARCHIVE_DIR
 from jsonschema import Draft7Validator
 from zoneinfo import ZoneInfo
 import argparse
+
+def get_versioned_path(filepath: Path) -> Path:
+    if not filepath.exists():
+        return filepath
+
+    version = 2
+    while True:
+        new_name = f"{filepath.stem}_v{version}{filepath.suffix}"
+        candidate = filepath.with_name(new_name)
+        
+        if not candidate.exists():
+            return candidate
+            
+        version += 1
+
+def rebuild_index():
+    index_path = ARCHIVE_DIR / "index.json"
+    entries = []
+
+    with duckdb.connect(str(DB_PATH), read_only=True) as con:
+        for path in ARCHIVE_DIR.glob("prescout_*.json"):
+            report = json.loads(path.read_text(encoding="utf-8"))
+            meta = report["meta"]
+            index = build_index(con, team_abbrev=meta["team"], start_date=meta["gameDate"], opponent=meta["opponent"], meta=meta, filename=path.name)
+
+            entries.append(index)
+        entries.sort(key=lambda e: e["generatedAt"], reverse=True)
+
+    with index_path.open("w", encoding="utf-8") as f:
+        json.dump(entries, f, indent=4)
+
+
 
 def stat_builder(value: Any, sampleSize: int, confidence: str, isEstimate: bool = False) -> dict:
     if isEstimate == False: 
@@ -80,6 +112,51 @@ def calc_sv_pct(shots, goals):
     if not shots:
         return "n/a"  # or 0.0, depending on what stat_builder expects
     return f"{round((shots - goals) / shots, 3):.3f}".lstrip("0")
+
+def build_index(con: duckdb.DuckDBPyConnection, team_abbrev: str, start_date: datetime, opponent:str, meta: dict[str, Any], filename: str) -> dict:
+    result = con.execute("""
+                            SELECT
+                                game_id,
+                                game_date,
+                                home_team_abbrev,
+                                home_team_place_name, 
+                                home_team_common_name,
+                                away_team_abbrev,
+                                away_team_place_name,
+                                away_team_common_name,
+                                home_team_id,
+                                away_team_id
+                            FROM staging.stg_schedule
+                            WHERE strftime(start_time_utc, '%Y-%m-%dT%H:%M:%SZ') = ?
+                            AND ((home_team_abbrev = ? AND away_team_abbrev = ?)
+                                OR (away_team_abbrev = ? AND home_team_abbrev = ?))
+                            """,
+                            [start_date, team_abbrev.upper(), opponent.upper(), team_abbrev.upper(), opponent.upper()]
+                        )
+    row = result.fetchone()
+
+    if not row:
+        raise ValueError(f"No upcoming game record found for team: {team_abbrev}")
+    
+    columns = [desc[0] for desc in result.description]
+    index = dict(zip(columns, row))
+
+    result = {}
+    result["file"] = filename
+    result["gameId"] = index["game_id"]
+    result['gameDate'] = meta['gameDate']
+    if meta["homeAway"] == 'home':
+        result['opponent'] = {"code": index["away_team_abbrev"], "teamId": index["away_team_id"], "name": f"{index['away_team_place_name']} {index['away_team_common_name']}"}
+    else: 
+        result['opponent'] = {"code": index["home_team_abbrev"], "teamId": index["home_team_id"], "name": f"{index['home_team_place_name']} {index['home_team_common_name']}"}
+    result['homeAway'] = meta['homeAway']
+    result['schemaVersion'] = meta['schemaVersion']
+    result["generatedAt"] = meta["generatedAt"]
+    result["reviewStatus"] = "pending"
+
+    return result
+
+
 
 
 def build_meta(con: duckdb.DuckDBPyConnection, team_abbrev: str) -> dict:
@@ -1406,22 +1483,40 @@ def write_report(team: str) -> dict:
     meta = reports["meta"]
     game_day = datetime.fromisoformat(meta["gameDate"]).astimezone(ZoneInfo("America/New_York")).date()
     game_path_file = f"prescout_{meta['team']}_{meta['opponent']}_{game_day}.json"
-    game_path = GAME_JSON / game_path_file
+    game_path = get_versioned_path(ARCHIVE_DIR / game_path_file)
+    index_path = ARCHIVE_DIR / "index.json"
 
 
     latest_path.parent.mkdir(parents=True, exist_ok=True)
+    index_path.parent.mkdir(parents=True, exist_ok=True)
     with latest_path.open("w", encoding="utf-8") as f:
         json.dump(reports, f, indent=4)
 
     with game_path.open("w", encoding="utf-8") as f:
         json.dump(reports, f, indent=4)
 
+    with duckdb.connect(str(DB_PATH), read_only=True) as con:
+        index = build_index(con, team_abbrev=reports["meta"]["team"], start_date=reports["meta"]["gameDate"], opponent=reports["meta"]["opponent"], meta=meta, filename=game_path.name)
+
+
+    entries = []
+    if index_path.exists() and index_path.stat().st_size > 0:
+        content = index_path.read_text(encoding="utf-8").strip()
+        if content:
+            entries = json.loads(content)
+
+    entries.append(index)
+    entries.sort(key=lambda e: e["generatedAt"], reverse=True)
+
+    with index_path.open("w", encoding="utf-8") as f:
+        json.dump(entries, f, indent=4)
+
     #print(json.dumps(reports, indent=2))
 
     output = {}
     output["opponent"] = reports["meta"]["opponent"]
     output["gameDate"] = reports["meta"]["gameDate"]
-    output["filename"] = game_path_file
+    output["filename"] = game_path.name
     output["dataThroughDate"] = reports["meta"]["dataThroughDate"]
 
     return output
@@ -1429,7 +1524,11 @@ def write_report(team: str) -> dict:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--team", default="DET")
+    parser.add_argument("--rebuild-index", action="store_true")
     args = parser.parse_args()
 
-    result = write_report(team=args.team)
-    print(f"Generated report for {args.team}: {json.dumps(result, indent=2)}")
+    if args.rebuild_index:
+        rebuild_index()
+    else:
+        result = write_report(team=args.team)
+        print(f"Generated report for {args.team}: {json.dumps(result, indent=2)}")

@@ -26,3 +26,6 @@ REPORT_JSON = ROOT / "app" / "public" / "data" / "latest.json"
 
 # GAME JSON
 GAME_JSON = ROOT / "app" / "public" / "data" 
+
+# Archive 
+ARCHIVE_DIR = ROOT / "app" / "public" / "data" / "archive"

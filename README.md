@@ -253,6 +253,21 @@ Every number in the report is a stat object:
 
 A `null` section shows "Data not available yet" in the app. Placeholders keep the shape valid until the data behind them is built.
 
+### Report archive
+
+Every run writes two copies of the report:
+
+- `app/public/data/latest.json`: the current report the app loads
+- `app/public/data/archive/prescout_{TEAM}_{OPP}_{YYYY-MM-DD}.json`: a permanent copy (the date is the game day in Eastern time)
+
+If a file for the same game already exists, the new one gets a version suffix (`_v2`, `_v3`, ...) instead of overwriting it.
+
+`archive/index.json` lists every archived report, newest first. Each entry has the file name, game ID, game date, opponent (code, team ID, full name), home/away, schema version, generation time, and review status (`pending` by default).
+
+To rebuild the index from the files in `archive/` (for example after adding or deleting reports by hand):
+
+    ~/.venvs/py313/bin/python -m pipeline.reporting.generate_prescout --rebuild-index
+
 ### Nightly schedule
 
 The whole pipeline runs on its own every night at **3:00 a.m. Eastern**:

@@ -1,0 +1,86 @@
+[
+    {
+        "file": "prescout_DET_TOR_2026-12-22.json",
+        "gameId": 2026020595,
+        "gameDate": "2026-12-23T00:00:00Z",
+        "opponent": {
+            "code": "TOR",
+            "teamId": 10,
+            "name": "Toronto Maple Leafs"
+        },
+        "homeAway": "home",
+        "schemaVersion": "1.0.0",
+        "generatedAt": "2026-12-21T22:23:47.943192+00:00",
+        "reviewStatus": "pending"
+    },
+    {
+        "file": "prescout_DET_TBL_2026-12-20.json",
+        "gameId": 2026020578,
+        "gameDate": "2026-12-20T22:00:00Z",
+        "opponent": {
+            "code": "TBL",
+            "teamId": 14,
+            "name": "Tampa Bay Lightning"
+        },
+        "homeAway": "home",
+        "schemaVersion": "1.0.0",
+        "generatedAt": "2026-12-19T22:23:57.558345+00:00",
+        "reviewStatus": "pending"
+    },
+    {
+        "file": "prescout_DET_LAK_2026-12-15.json",
+        "gameId": 2026020538,
+        "gameDate": "2026-12-16T00:30:00Z",
+        "opponent": {
+            "code": "LAK",
+            "teamId": 26,
+            "name": "Los Angeles Kings"
+        },
+        "homeAway": "home",
+        "schemaVersion": "1.0.0",
+        "generatedAt": "2026-12-13T23:18:48.691877+00:00",
+        "reviewStatus": "pending"
+    },
+    {
+        "file": "prescout_DET_FLA_2026-12-12.json",
+        "gameId": 2026020521,
+        "gameDate": "2026-12-13T00:00:00Z",
+        "opponent": {
+            "code": "FLA",
+            "teamId": 13,
+            "name": "Florida Panthers"
+        },
+        "homeAway": "home",
+        "schemaVersion": "1.0.0",
+        "generatedAt": "2026-12-12T08:02:21.127091+00:00",
+        "reviewStatus": "pending"
+    },
+    {
+        "file": "prescout_DET_NYR_2026-12-11.json",
+        "gameId": 2026020510,
+        "gameDate": "2026-12-12T00:00:00Z",
+        "opponent": {
+            "code": "NYR",
+            "teamId": 3,
+            "name": "New York Rangers"
+        },
+        "homeAway": "home",
+        "schemaVersion": "1.0.0",
+        "generatedAt": "2026-12-11T23:41:23.955850+00:00",
+        "reviewStatus": "pending"
+    },
+    {
+        "file": "prescout_DET_NJD_2026-12-09.json",
+        "gameId": 2026020496,
+        "gameDate": "2026-12-10T00:00:00Z",
+        "opponent": {
+            "code": "NJD",
+            "teamId": 1,
+            "name": "New Jersey Devils"
+        },
+        "homeAway": "away",
+        "schemaVersion": "1.0.0",
+        "generatedAt": "2026-12-09T01:07:01.945012+00:00",
+        "reviewStatus": "pending"
+    }
+]
