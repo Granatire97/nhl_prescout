@@ -1,7 +1,8 @@
 {
+  "title": "NHL Pre-Scout",
   "description": "Pre-Scout delivers tailored game reports for NHL coaches and GMs, offering insights on opponents, player evaluations, and strategic analysis for optimal game preparation.",
   "robots": {
-    "index": false
+    "index": true
   },
   "accessibility": {
     "addBypassLinks": false,
