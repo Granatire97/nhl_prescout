@@ -305,6 +305,19 @@ ops:
 
 **Turn it off.** Toggle `daily_job_schedule` off under **Automation**. The schedule is defined with `default_status=RUNNING`, so it turns back on when Dagster restarts unless you change that.
 
+## Hosting
+
+The app is live at **https://nhl-prescout.vercel.app/**.
+
+- **Host:** Vercel, connected to this GitHub repo. Root directory is `app/`, using the Vite preset. Every push to `main` triggers a redeploy (about a minute).
+- **Data:** the app reads static JSON from `app/public/data/`. There is no backend.
+- **Nightly publish:** after the 3 a.m. report run, the `publish_report` Dagster asset stages `app/public/data`. If anything changed, it commits `report: nightly` and pushes, and Vercel redeploys with the new report.
+- **Past reports:** open any archived report with `?report=<file>`, for example `https://nhl-prescout.vercel.app/?report=prescout_DET_FLA_2026-12-12.json`. Unknown names fall back to the latest report.
+
+**Known limitation:** the nightly run happens on a local machine, so `dagster dev` must be running at 3 a.m. (plugged in, lid open, ideally `caffeinate -i dagster dev`). If it isn't, the site keeps showing the last published report.
+
+Data comes from the public NHL API. This is an independent project, not affiliated with or endorsed by the NHL or any team.
+
 ### Monitoring
 
 dbt tests already run as Dagster asset checks (about 180 of them). Three more checks in `pipeline/checks.py` cover what dbt can't see, and a sensor posts to Discord when a run fails.

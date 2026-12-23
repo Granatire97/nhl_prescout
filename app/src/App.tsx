@@ -1362,6 +1362,11 @@ function AppShell({ data }: { data: PrescoutData }) {
         >
           {content()}
         </main>
+        <footer className="site-footer">
+          Data from the public NHL API. Independent project, not affiliated with
+          or endorsed by the NHL or any team. Data through{" "}
+          {data.meta.dataThroughDate}.
+        </footer>
       </div>
     </div>
   );
@@ -1372,7 +1377,14 @@ export default function App() {
   const [error, setError] = useState(false);
 
   useEffect(() => {
-    fetch("/data/latest.json")
+    const report = new URLSearchParams(window.location.search).get("report");
+    let path: string;
+    if (report && report.startsWith("prescout_") && report.endsWith(".json")) {
+      path = `/data/archive/${report}`;
+    } else {
+      path = "/data/latest.json";
+    }
+    fetch(path)
       .then((response) => {
         if (!response.ok) throw new Error("Report request failed");
         return response.json() as Promise<PrescoutData>;
