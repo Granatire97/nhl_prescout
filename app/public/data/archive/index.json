@@ -1,5 +1,19 @@
 [
     {
+        "file": "prescout_DET_NSH_2026-12-26.json",
+        "gameId": 2026020607,
+        "gameDate": "2026-12-27T00:00:00Z",
+        "opponent": {
+            "code": "NSH",
+            "teamId": 18,
+            "name": "Nashville Predators"
+        },
+        "homeAway": "away",
+        "schemaVersion": "1.0.0",
+        "generatedAt": "2026-12-23T20:23:16.339226+00:00",
+        "reviewStatus": "pending"
+    },
+    {
         "file": "prescout_DET_TOR_2026-12-22.json",
         "gameId": 2026020595,
         "gameDate": "2026-12-23T00:00:00Z",
