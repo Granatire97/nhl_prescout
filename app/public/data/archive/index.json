@@ -1,5 +1,19 @@
 [
     {
+        "file": "prescout_DET_BUF_2026-12-28.json",
+        "gameId": 2026020620,
+        "gameDate": "2026-12-29T00:00:00Z",
+        "opponent": {
+            "code": "BUF",
+            "teamId": 7,
+            "name": "Buffalo Sabres"
+        },
+        "homeAway": "away",
+        "schemaVersion": "1.0.0",
+        "generatedAt": "2026-12-28T19:07:54.848078+00:00",
+        "reviewStatus": "pending"
+    },
+    {
         "file": "prescout_DET_NSH_2026-12-26.json",
         "gameId": 2026020607,
         "gameDate": "2026-12-27T00:00:00Z",
