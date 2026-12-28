@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import {
   Bar,
+  Legend,
   BarChart,
   CartesianGrid,
   Line,
@@ -237,9 +238,6 @@ function PlayerPill({
       <span className="player-meta">
         <StatMeta stat={player.toi} />
       </span>
-      <span className="player-meta trend-meta">
-        <StatMeta stat={player.trend} />
-      </span>
     </div>
   );
 }
@@ -317,7 +315,7 @@ function CoachSummary({ data }: { data: PrescoutData["coach"]["summary"] }) {
         </Card>
 
         <div className="summary-right">
-          <Card title="Likely starter" eyebrow="In net">
+          <Card title="Projected starter" eyebrow="In net">
             <div className="goalie-row">
               <div className="goalie-mark">
                 <Goal size={23} />
@@ -470,9 +468,11 @@ function SpecialTeamsPage({
 function FaceoffsPage({
   data,
   opponent,
+  team,
 }: {
   data: PrescoutData["coach"]["faceoffs"];
   opponent: string;
+  team: string;
 }) {
   if (!data) return <EmptyState />;
   return (
@@ -534,7 +534,9 @@ function FaceoffsPage({
         >
           <div className="matrix">
             <div className="matrix-row matrix-head">
-              <span>{opponent} / Detroit</span>
+              <span>
+                {opponent} / {team}
+              </span>
               {data.detroitCenters.map((name) => (
                 <span key={name}>{name}</span>
               ))}
@@ -708,9 +710,16 @@ function GameStatePage({
                     borderRadius: "8px",
                   }}
                 />
-                <Bar dataKey="for" fill="var(--red)" radius={[4, 4, 0, 0]} />
+                <Legend />
+                <Bar
+                  dataKey="for"
+                  name="For"
+                  fill="var(--red)"
+                  radius={[4, 4, 0, 0]}
+                />
                 <Bar
                   dataKey="against"
+                  name="Against"
                   fill="var(--slate)"
                   radius={[4, 4, 0, 0]}
                 />
@@ -720,8 +729,7 @@ function GameStatePage({
           <div className="chart-meta">
             {data.shotRates.map((row) => (
               <span key={row.state}>
-                {row.state}: <StatMeta stat={row.for} />{" "}
-                <StatMeta stat={row.against} />
+                {row.state}: <StatMeta stat={row.for} />
               </span>
             ))}
           </div>
@@ -763,9 +771,16 @@ function GameStatePage({
                     axisLine={false}
                     tickLine={false}
                   />
-                  <Bar dataKey="for" fill="var(--red)" radius={[0, 4, 4, 0]} />
+                  <Legend />
+                  <Bar
+                    dataKey="for"
+                    name="For"
+                    fill="var(--red)"
+                    radius={[0, 4, 4, 0]}
+                  />
                   <Bar
                     dataKey="against"
+                    name="Against"
                     fill="var(--slate)"
                     radius={[0, 4, 4, 0]}
                   />
@@ -861,9 +876,11 @@ function PlayerTargetsPage({
 function GmSummaryPage({
   data,
   opponent,
+  team,
 }: {
   data: PrescoutData["gm"];
   opponent: string;
+  team: string;
 }) {
   const summary = data.summary;
   if (!summary && !data.rosterChanges && !data.standings && !data.headToHead)
@@ -952,7 +969,7 @@ function GmSummaryPage({
               <div className="meaning">
                 <strong>For {opponent}</strong>
                 <p>{data.standings.opponentMeaning}</p>
-                <strong>For Detroit</strong>
+                <strong>For {team}</strong>
                 <p>{data.standings.detroitMeaning}</p>
               </div>
             </>
@@ -1258,6 +1275,7 @@ function AppShell({ data }: { data: PrescoutData }) {
           <FaceoffsPage
             data={data.coach.faceoffs}
             opponent={data.meta.opponent}
+            team={data.meta.team}
           />
         );
       case "goalie":
@@ -1272,7 +1290,13 @@ function AppShell({ data }: { data: PrescoutData }) {
       case "playerTargets":
         return <PlayerTargetsPage data={data.coach.playerTargets} />;
       case "gmSummary":
-        return <GmSummaryPage data={data.gm} opponent={data.meta.opponent} />;
+        return (
+          <GmSummaryPage
+            data={data.gm}
+            opponent={data.meta.opponent}
+            team={data.meta.team}
+          />
+        );
       case "players":
         return <PlayerEvaluationPage players={data.gm.players} />;
     }
